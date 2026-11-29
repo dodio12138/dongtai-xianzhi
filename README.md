@@ -14,4 +14,7 @@
 - 录文参考：录文以对图逐字校定为准，部分初稿参考了看典古籍网站的识读文字（该站声明仅供学习参考、勿用于商业）。
 - 字体：一點明體 I.Ming（IPA Font License v1.0，见 `fonts/iming_license/`）；源樣明體 GenYoMin（SIL Open Font License 1.1，见 `fonts/genyo/`）。
 
+## 许可
+本站的录文（句读、版式标注）、译文与注释采用 [知识共享 署名-非商业性使用-相同方式共享 4.0 国际许可协议（CC BY-NC-SA 4.0）](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans)，详见 `LICENSE`。原书影像为公有领域；字体各依其授权。
+
 译文与注释为整理者所作，难免疏误，欢迎指正。
