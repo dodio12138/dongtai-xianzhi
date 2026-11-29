@@ -44,7 +44,7 @@ main{flex:1;display:flex;min-height:0}
 .col{width:calc(var(--u)*var(--cw));display:flex;flex-direction:row;overflow:visible;font-family:var(--bookfont,"IMing"),"IMing","Songti TC",serif;font-size:calc(var(--u)*.88);line-height:1}
 .col+.col{border-right:1px solid color-mix(in srgb,var(--line) 30%,transparent)}
 .c{display:block;inline-size:var(--u);block-size:calc(var(--u)*var(--cw));line-height:calc(var(--u)*var(--cw));text-align:center;position:relative;font-style:normal}
-.k{outline:1.5px solid currentColor;outline-offset:-3px}.kk{border-block:2px solid currentColor;border-radius:40%/14%}
+.k{outline:1.5px solid currentColor;outline-offset:-3px}.kk{position:relative}.kks::before,.kke::after{content:"";position:absolute;left:4%;right:4%;height:30%;border:1.5px solid currentColor;pointer-events:none}.kks::before{top:-2%;border-bottom:0;border-radius:50% 50% 0 0/60% 60% 0 0}.kke::after{bottom:-2%;border-top:0;border-radius:0 0 50% 50%/0 0 60% 60%}
 .y{background:var(--ink);color:var(--paper)}.b{font-size:1.2em}.m{font-size:.74em}
 .nt{display:flex;flex-direction:column}
 .nt b{display:block;font-weight:normal;font-size:calc(var(--u)*.5);line-height:calc(var(--u)*var(--cw)/2);block-size:calc(var(--u)*var(--cw)/2);text-align:center}
@@ -463,11 +463,16 @@ function tableHtml(pg, other) {
 }
 function colHtml(col, pg) {
   let h = "";
-  for (const t of col.t) {
+  const T = col.t, isKK = j => T[j] && T[j].c !== undefined && T[j].k === "括框";
+  for (let j = 0; j < T.length; j++) {
+    const t = T[j];
     if (t.sp) { h += '<i class="c"></i>'; continue; }
     if (t.x) { h += `<span class="x">【${E(t.x)}：${E(t.v)}】</span>`; continue; }
     if (t.c !== undefined) {
-      const { sid, pu } = mk(t.c, t), cls = { "框": "k", "括框": "kk", "阴": "y", "大": "b", "中": "m", "出框": "k cq" }[t.k] || "";
+      const { sid, pu } = mk(t.c, t);
+      // 括框照原刻是整段一个括号：首字上弧、末字下弧，中间字不画
+      let cls = { "框": "k", "括框": "kk", "阴": "y", "大": "b", "中": "m", "出框": "k cq" }[t.k] || "";
+      if (t.k === "括框") cls += (isKK(j - 1) ? "" : " kks") + (isKK(j + 1) ? "" : " kke");
       h += `<i class="c ${cls}"${sid != null ? ` data-s="${sid}"` : ""}>${E(t.c === "■" ? "　" : t.c)}${pu}</i>`;
       continue;
     }
