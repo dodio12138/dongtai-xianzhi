@@ -1,0 +1,90 @@
+/* 東臺縣志 共用主题：古籍典雅风。白天 / 夜间 / 护眼 三种，html[data-theme] 切换；未选时跟随系统。 */
+@font-face{font-family:"IMing";src:url("fonts/I.Ming-8.10.ttf") format("truetype");font-display:swap}
+@font-face{font-family:"GenYoMin";src:url("fonts/genyo/GenYoMin2TC-M.otf") format("opentype");font-display:swap}
+:root{
+  /* 白天：宣纸、松烟墨、朱砂 */
+  --bg:#ebe3d0; --paper:#f7f0de; --card:#f3ebd6; --ink:#24190f; --mute:#7d6e57;
+  --line:#8c7652; --rule:rgba(140,118,82,.35); --accent:#6b0f12; --accent-ink:#fff6ea;
+  --hl:rgba(201,148,52,.30); --hl2:rgba(107,15,18,.12); --pu:#6b0f12; --ok:#3f6b3a; --warn:#a6681a;
+  --shadow:0 1px 2px rgba(60,40,10,.12),0 6px 18px rgba(60,40,10,.10);
+  --serif:"IMing","Songti TC","STSongti-TC-Regular","Noto Serif TC",serif;
+  --ui:"IMing","Songti TC","Songti SC",serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme]){
+  --bg:#15120e; --paper:#201b15; --card:#1b1712; --ink:#e8dcc4; --mute:#9c8d74;
+  --line:#9b8461; --rule:rgba(155,132,97,.32); --accent:#9e2f2b; --accent-ink:#f3e6d6;
+  --hl:rgba(214,168,72,.28); --hl2:rgba(217,105,78,.18); --pu:#b23a33; --ok:#8fbf86; --warn:#d8a95a;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#15120e; --paper:#201b15; --card:#1b1712; --ink:#e8dcc4; --mute:#9c8d74;
+  --line:#9b8461; --rule:rgba(155,132,97,.32); --accent:#9e2f2b; --accent-ink:#f3e6d6;
+  --hl:rgba(214,168,72,.28); --hl2:rgba(217,105,78,.18); --pu:#b23a33; --ok:#8fbf86; --warn:#d8a95a;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35); color-scheme:dark}
+/* 护眼：低蓝光、豆沙绿纸、暖褐墨，对比适中 */
+:root[data-theme="eye"]{
+  --bg:#c9d8bf; --paper:#dfe9d3; --card:#d6e2c9; --ink:#2e2a1f; --mute:#5f6a50;
+  --line:#6f7a5a; --rule:rgba(95,106,80,.35); --accent:#6b0f12; --accent-ink:#f2f0e2;
+  --hl:rgba(196,160,70,.30); --hl2:rgba(138,74,34,.14); --pu:#6b0f12; --ok:#3d6331; --warn:#8a5a12;
+  --shadow:0 1px 2px rgba(40,50,20,.12),0 6px 16px rgba(40,50,20,.10); color-scheme:light}
+
+/* 通用元件 */
+body{background:var(--bg);color:var(--ink);font-family:var(--ui)}
+.gj-head{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 18px;background:var(--card);
+  border-bottom:1px solid var(--rule);box-shadow:inset 0 -3px 0 -2px var(--rule)}
+.gj-title{display:flex;align-items:center;gap:10px;margin:0 12px 0 0;font:600 20px/1 var(--serif);letter-spacing:.35em;color:var(--ink)}
+.gj-seal{display:inline-grid;place-items:center;width:30px;height:30px;background:var(--accent);color:var(--accent-ink);
+  font:600 13px/1.05 var(--serif);letter-spacing:0;border-radius:3px;writing-mode:vertical-rl;padding:1px}
+.gj-sub{font:13px var(--serif);color:var(--mute);letter-spacing:.15em}
+/* 统一控件：按钮、下拉、输入、单选复选，全站同一风格（直角、宣纸底、细边、宋体、深红强调） */
+button,select,input:not([type=radio]):not([type=checkbox]),textarea,.gj-btn{
+  font:14px/1.4 var(--ui);color:var(--ink);background:var(--paper);border:1px solid var(--rule);
+  border-radius:0;padding:5px 12px;min-height:32px;letter-spacing:.06em;box-shadow:none;outline:none;
+  transition:border-color .15s,color .15s,background .15s}
+button,.gj-btn{cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+button:hover,.gj-btn:hover{border-color:var(--accent);color:var(--accent)}
+button:active{background:var(--hl2)}
+button.on,.gj-btn.on{border-color:var(--accent);color:var(--accent);box-shadow:inset 0 -2px 0 var(--accent)}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+input:not([type=radio]):not([type=checkbox]),textarea{cursor:text;background:var(--card)}
+input::placeholder,textarea::placeholder{color:var(--mute);opacity:.8}
+select{appearance:none;-webkit-appearance:none;cursor:pointer;padding-right:30px;
+  background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);
+  background-position:calc(100% - 15px) 55%,calc(100% - 10px) 55%;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+select option{background:var(--paper);color:var(--ink)}
+input[type=radio],input[type=checkbox]{accent-color:var(--accent);width:15px;height:15px;margin:0 6px 0 0;vertical-align:-2px;cursor:pointer}
+label{cursor:pointer}
+.gj-theme{display:inline-flex;border:1px solid var(--rule)}
+.gj-theme button{border:0;min-height:30px;padding:4px 12px;background:var(--paper)}
+.gj-theme button+button{border-left:1px solid var(--rule)}
+.gj-theme button.on{background:var(--accent);color:var(--accent-ink);box-shadow:none}
+kbd{font:11px/1.3 var(--ui);border:1px solid var(--rule);padding:0 4px;color:var(--mute);background:var(--card);letter-spacing:0}
+::selection{background:var(--hl)}
+/* 滚动条：细、直角、纸色轨道、墨色滑块，悬停转深红 */
+@supports not selector(::-webkit-scrollbar){*{scrollbar-width:thin;scrollbar-color:var(--line) var(--card)}}
+*::-webkit-scrollbar{width:10px;height:10px;background:var(--card)}
+*::-webkit-scrollbar-track{background:var(--card);border-left:1px solid var(--rule)}
+*::-webkit-scrollbar-thumb{background:var(--line);border:3px solid var(--card);border-radius:0;min-height:40px}
+*::-webkit-scrollbar-thumb:hover{background:var(--accent)}
+*::-webkit-scrollbar-corner{background:var(--card)}
+
+/* 直角风格：除原刻括框外一律不用圆角 */
+*:not(.kk){border-radius:0!important}
+/* 自绘下拉 */
+.gj-sel-native{position:absolute!important;opacity:0!important;pointer-events:none!important;width:1px!important;height:1px!important;min-height:0!important;padding:0!important;border:0!important}
+.gj-sel{position:relative;display:inline-block}
+/* 首次渲染完成前隐藏下拉框文字，免载入时先显示全名再换成简称的闪动 */
+html.gj-wait .gj-sel-btn{color:transparent!important}
+.gj-sel-btn{justify-content:space-between;min-width:9em;padding-right:30px;position:relative;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:inline-block;text-align:left}
+/* 卷、叶下拉定宽：切换时长度不变（列表可比按钮宽） */
+.gj-sel[data-for="vsel"] .gj-sel-btn{width:11em}
+.gj-sel[data-for="psel"] .gj-sel-btn{width:14em}
+.gj-sel-btn::after{content:"";position:absolute;right:12px;top:50%;width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-70%) rotate(45deg)}
+.gj-sel.open .gj-sel-btn{border-color:var(--accent);color:var(--accent)}
+.gj-sel.open .gj-sel-btn::after{transform:translateY(-20%) rotate(-135deg)}
+.gj-sel-list{position:absolute;z-index:50;top:calc(100% + 2px);left:0;min-width:100%;max-height:60vh;overflow:auto;background:var(--paper);
+  border:1px solid var(--accent);box-shadow:var(--shadow);font:14px/1.4 var(--ui)}
+.gj-sel-it{padding:6px 14px;white-space:nowrap;cursor:pointer;color:var(--ink);letter-spacing:.05em}
+.gj-sel-it+.gj-sel-it{border-top:1px solid var(--rule)}
+.gj-sel-it:hover{background:var(--hl2);color:var(--accent)}
+.gj-sel-it.on{background:var(--accent);color:var(--accent-ink)}

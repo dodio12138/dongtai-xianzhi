@@ -1,0 +1,625 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>東臺縣志</title>
+<link rel="stylesheet" href="theme.css">
+<script src="theme.js"></script>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-size:14px;line-height:1.7;display:flex;flex-direction:column}
+.sp{flex:1}
+main{flex:1;display:flex;min-height:0}
+#book{flex:1;overflow:auto;padding:24px 16px;display:flex;flex-direction:row-reverse;gap:28px;align-items:flex-start;justify-content:flex-start}
+#side{width:min(420px,40vw);transition:width .2s,opacity .2s;border-left:1px solid var(--rule);display:flex;flex-direction:column;background:var(--card)}
+#side h2{display:flex;justify-content:space-between;align-items:center;font:15px var(--serif);letter-spacing:.3em;color:var(--ink);margin:0;padding:12px 18px;border-bottom:3px double var(--rule);font-weight:normal}
+#tr{flex:1;overflow:auto;padding:8px 16px 40vh}
+.sent{padding:8px 12px;border-left:2px solid transparent;margin:2px 0;cursor:pointer}
+.sent .o{font-family:"IMing","Songti TC",serif;font-size:15px;letter-spacing:1px}
+.sent .t{color:var(--ink);opacity:.82;margin-top:3px;font-family:"Songti SC","STSong",serif}
+.sent .j{font-size:12px;color:var(--accent);margin-top:2px;font-family:var(--serif)}
+.sent .n{font-size:12px;color:var(--mute);margin-top:2px}
+.sent.act{background:var(--hl);border-left-color:var(--accent)}
+.sent:hover{border-left-color:var(--rule)}
+.sent.para{margin-top:16px;padding-top:12px;border-top:1px dashed var(--rule)}
+#book{flex-direction:column;align-items:center;gap:20px}
+.sheet{--u:30px;--U:30px;--cw:1.34;position:relative;background:var(--paper);background-image:radial-gradient(rgba(120,90,40,.05) 1px,transparent 1px);background-size:5px 5px;box-shadow:var(--shadow);padding:calc(var(--U)*3.2) calc(var(--U)*1.9) calc(var(--U)*1.9);flex:none}
+.ban{display:flex;flex-direction:row-reverse;border:3px double var(--line);height:calc(var(--u)*var(--g) + 6px);overflow:visible}
+.frame{writing-mode:vertical-rl;height:calc(var(--u)*var(--g));display:flex;flex-direction:column;overflow:visible;width:calc(var(--U)*13.4);min-width:calc(var(--U)*13.4);flex:none}
+.bx{--u:var(--U);width:calc(var(--u)*1.8);border-left:1.5px solid var(--line);border-right:1.5px solid var(--line);display:flex;flex-direction:column;align-items:center;font-family:"IMing","Songti TC",serif;font-size:calc(var(--u)*.5);color:var(--ink);overflow:hidden;position:relative}
+.bx .t1{writing-mode:vertical-rl;font-size:calc(var(--u)*.86);line-height:1;letter-spacing:.06em;margin-top:calc(var(--u)*.15)}
+.bx svg{width:100%;height:calc(var(--u)*1.1);margin:calc(var(--u)*.3) 0 calc(var(--u)*.15);color:var(--ink)}
+.bx .t2{writing-mode:vertical-rl;font-size:calc(var(--u)*.86);line-height:1;letter-spacing:.06em}
+/* 篇名照原刻偏在版心右半（全书一律：鱼尾下篇名靠右，书名、卷次、叶码居中），字约为正文八成 */
+/* 卷次、篇名、叶码各钉在版心固定高度（照刻版，不随卷次字数推移）：卷次紧接鱼尾，篇名在 10.4 格，叶码在 14.6 格 */
+.bx .t3{writing-mode:vertical-rl;font-size:calc(var(--u)*.74);line-height:1;letter-spacing:.05em;position:absolute;top:calc(var(--u)*10.4);right:calc(var(--u)*.22)}
+.bx .t4w{position:absolute;top:calc(var(--u)*14.6);left:0;right:0;display:flex;flex-direction:column;align-items:center}
+.bx .t4{writing-mode:vertical-rl;font-size:calc(var(--u)*.86);line-height:1}
+.bx .lw{width:70%;align-self:center;border-top:1.5px solid var(--line);margin-top:calc(var(--u)*.6)}
+.pnos{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);position:absolute;top:10px;left:calc(var(--u)*1.9);right:calc(var(--u)*1.9)}
+.imgs{display:none;gap:10px;flex-direction:row-reverse}body.img .imgs{display:flex}
+.imgs img{height:calc(30px*24);border:1px solid color-mix(in srgb,var(--line) 40%,transparent)}
+.col{width:calc(var(--u)*var(--cw));display:flex;flex-direction:row;overflow:visible;font-family:var(--bookfont,"IMing"),"IMing","Songti TC",serif;font-size:calc(var(--u)*.88);line-height:1}
+.col+.col{border-right:1px solid color-mix(in srgb,var(--line) 30%,transparent)}
+.c{display:block;inline-size:var(--u);block-size:calc(var(--u)*var(--cw));line-height:calc(var(--u)*var(--cw));text-align:center;position:relative;font-style:normal}
+.k{outline:1.5px solid currentColor;outline-offset:-3px}.kk{border-block:2px solid currentColor;border-radius:40%/14%}
+.y{background:var(--ink);color:var(--paper)}.b{font-size:1.2em}.m{font-size:.74em}
+.nt{display:flex;flex-direction:column}
+.nt b{display:block;font-weight:normal;font-size:calc(var(--u)*.5);line-height:calc(var(--u)*var(--cw)/2);block-size:calc(var(--u)*var(--cw)/2);text-align:center}
+/* 全书两种字（刻本实测 p0405）：大字一格；小字同高、宽减半（字面 0.48×0.79 格），字距与大字同为一格 */
+.nt i,.ss i{font-style:normal;position:relative;display:inline-block;inline-size:var(--u);font-size:calc(var(--u)*.55);line-height:1;text-align:center;transform:scaleY(1.45)}   /* 小字：字号 0.55 格（字面宽≈0.48，小于半行宽，自然居中），纵向放大成刻本窄长字形（高≈0.7），字距与大字同为一格 */
+.ss{display:block;font-size:calc(var(--u)*.5);block-size:calc(var(--u)*var(--cw));line-height:calc(var(--u)*var(--cw));text-align:center}
+.x{font-size:12px;color:var(--mute);writing-mode:vertical-rl}
+.hl{background:var(--hl)}
+.hl2{background:var(--hl2)}
+.pu{display:none;position:absolute;right:-.1em;bottom:-.1em;font-size:max(.62em,12px);font-weight:400;color:var(--pu);line-height:1;pointer-events:none;user-select:none;-webkit-user-select:none;writing-mode:horizontal-tb;font-family:"IMing","Songti TC",serif;-webkit-text-stroke:.03em currentColor}
+.nt i .pu,.ss i .pu{font-size:max(.7em,10px);right:-.45em;bottom:-.25em}
+body.dou .pu{display:block}
+body.dou #book [data-s]{cursor:pointer}
+body.dou #book{user-select:none;-webkit-user-select:none}
+body:not(.dou) #book .hl,body:not(.dou) #book .hl2{background:none}
+.head{display:none;position:absolute;left:4px;top:calc(var(--u)*2.6);writing-mode:vertical-rl;font:12px "IMing",serif;color:var(--mute);letter-spacing:2px}
+.pno{position:absolute;top:8px;right:18px;font-size:12px;color:var(--mute)}
+#hint{color:var(--mute);font-size:12px;letter-spacing:.1em}
+@media (max-width:760px){main{flex-direction:column}#side{width:auto;height:40vh;border-left:0;border-top:1px solid var(--line)}.sheet{--u:16px}}
+body.fold #side{width:0;opacity:0;overflow:hidden;border:0}
+#bfold{font-size:12px;padding:2px 8px;letter-spacing:0}
+.pu{display:none;flex-direction:column;gap:1px;right:.04em!important;bottom:-.06em!important;font-size:inherit!important;-webkit-text-stroke:0!important}
+body.dou .pu{display:flex}
+.pu .pm{display:block;width:max(.34em,9px);height:max(.34em,9px)}.pu .pm svg{display:block;width:100%;height:100%}
+.pu .pt{font:700 max(.42em,12px)/1 "IMing",serif;font-style:normal}
+.nt i .pu .pm,.ss i .pu .pm{width:max(.5em,7px);height:max(.5em,7px)}.nt i .pu,.ss i .pu{right:-.3em!important;bottom:-.1em!important}
+.cover-meta{margin-top:calc(var(--u)*5);margin-inline-start:auto;writing-mode:vertical-rl;display:flex;flex-direction:column;gap:calc(var(--u)*.4);font:calc(var(--u)*.62) var(--serif);letter-spacing:.35em;color:var(--ink);pointer-events:none}
+.cover-meta .cm2{font-size:.8em;color:var(--mute);margin-top:calc(var(--u)*4)}
+.cov-frame{display:flex;flex-direction:row-reverse;height:calc(var(--u)*var(--g));width:calc(var(--u)*12);border:3px double var(--line)}
+.cov-col{flex:1;display:flex;justify-content:center;writing-mode:vertical-rl}
+.cov-col+.cov-col{border-right:1px solid var(--rule)}
+.cov-m{flex:1.3;font:calc(var(--u)*2.3)/1 var(--bookfont,"IMing"),serif;letter-spacing:.35em;align-items:center;padding-top:calc(var(--u)*2)}
+.cov-l .cover-meta{margin:calc(var(--u)*6) auto 0}
+.col.up{position:relative}
+/* 抬头出框：在高出版框的部分画出凸起的外框，并断开该列上方的版框线 */
+.nt b{position:relative}
+.sep{display:block;inline-size:auto;block-size:0;border-top:1px solid var(--line);margin:2px 0;width:100%}
+.cq{transform:translateY(calc(var(--u)*-1))}
+.col .x{writing-mode:vertical-rl;font:calc(var(--u)*.5) var(--serif);color:var(--mute);border:1px dashed var(--rule);padding:4px 2px;margin:4px 0}
+.tai,.tai2{position:absolute;pointer-events:none;writing-mode:horizontal-tb;--sl:calc(var(--u)*(var(--upn,1) - var(--cl,0)));--sr:calc(var(--u)*(var(--upn,1) - var(--cr,0)));
+  background:linear-gradient(var(--line),var(--line)) left top/100% 1px no-repeat,linear-gradient(var(--line),var(--line)) left top/1px var(--sl) no-repeat,linear-gradient(var(--line),var(--line)) right top/1px var(--sr) no-repeat}
+/* 外线：与版框外线相接；内线：与版框内线相接（版框为 3px 双线：外线 1px、空 1px、内线 1px） */
+.tai{top:-3px;left:calc(-3px + 4px*var(--ol,0));right:calc(-3px + 4px*var(--or,0));height:calc(var(--u) * var(--upn,1))}
+.tai2{top:-1px;left:-1px;right:-1px;height:calc(var(--u) * var(--upn,1))}
+.tai::after,.tai2::after{content:"";position:absolute;left:calc(-5px*var(--ml,0));right:calc(-5px*var(--mr,0));bottom:-2px;height:2px;background:var(--paper)}  /* 邻列也抬头时遮罩伸过列缝，免框线在缝中漏点 */
+.tcell{flex:none;display:flex;flex-direction:row;justify-content:flex-start;overflow:hidden;block-size:100%;padding-block-start:2px;border-bottom:1px solid var(--line);font-size:calc(var(--u)*.88*var(--k,1))}
+.tcell:last-child{border-bottom:0}
+.tcell .c{block-size:auto;inline-size:calc(var(--u)*var(--k,1))}
+.tcell .nt b{block-size:auto}
+.tcell .nt{margin-inline:auto}
+.tcell .nt b{block-size:calc(var(--u)*.56)!important}
+.tcell .ss{line-height:calc(var(--u)*.56);block-size:auto;flex:none;inline-size:auto;white-space:nowrap;text-align:start}
+.tpair{display:flex;flex-direction:column;align-items:flex-start}
+.tnm{display:flex;flex-direction:row}
+.tnote .ss{inline-size:calc(var(--u)*(.5*var(--nl) + .2));letter-spacing:0;line-height:calc(var(--u)*.56);block-size:auto;white-space:normal}
+.tcol{border-right:0!important}
+.tcol+.col,.col+.tcol{border-right:0!important}
+.tcell{align-items:flex-start;padding-inline-start:calc(var(--u)*.15)}
+.tcell .pu{display:none!important}
+body.dou .tcell .pu{display:block!important}
+.tcell.th{flex-wrap:wrap;align-content:flex-start}
+.tz{display:flex;flex-direction:row;align-items:flex-start;block-size:100%;inline-size:100%}
+.tcell.th .tz{flex-wrap:wrap;align-content:flex-start}
+.tcell2{flex:none;block-size:auto;width:100%;align-self:stretch;border-bottom:1px solid var(--line);overflow:hidden;display:flex;flex-direction:row}
+.tcell2:last-child{border-bottom:0}
+.tcell2{position:relative}.thadd{position:absolute;left:0;right:0;height:0;border-top:1px solid var(--line);pointer-events:none}
+/* 格内诸人整体居格正中（左右居中），自上而下起排 */
+.tq{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;flex:1 1 auto;align-self:stretch;padding:calc(var(--u)*.04) 0 calc(var(--u)*.03)}   /* 刻本格内上下几乎不留白 */
+/* 格内自右起排；人名顶格、小注末字落到格底（照刻本满格） */
+.te{align-self:stretch}
+.tside{align-self:flex-start}
+.tcolwrap{align-self:stretch}
+/* 名下小注紧接人名往下排（小字小，满注时格底自然不留大空白；不另作贴底） */
+.tcolwrap>.tnb2,.tcolwrap>.tnb{margin-top:calc(var(--u)*.05)!important}
+.ttop{align-self:flex-start}
+.tnm2{display:flex;flex-direction:row;flex-wrap:nowrap;align-content:flex-start}.tnm2.twrap{flex-wrap:wrap}   /* 只有确需分列的长名才折列 */
+.te{display:flex;flex-direction:column;align-items:flex-start}
+.te+.te{margin-right:0}
+/* 表格字形按刻本实测（单位：格）：大字面约 0.70 宽、0.74 高，上下字距 0.78；小字面约 0.47 宽、0.67 高，字距 0.76，每小行宽 0.5 */
+.tn{display:block;font-style:normal;font-size:calc(var(--u)*.88);line-height:1;inline-size:calc(var(--u)*.78);block-size:calc(var(--u)*.78);text-align:center;position:relative}
+.tnt2{display:flex;flex-direction:column}
+/* 雕版网格：小字每小行（小注、表头）占一个半行 --P，字居其中；大字占两个半行，居中 */
+.tnt2 b{display:flex;flex-direction:row;font-weight:normal;block-size:calc(var(--u)*var(--P,1));align-items:center}
+.tt{display:block;font-style:normal;font-size:calc(var(--u)*.55);line-height:1;inline-size:calc(var(--u)*.78);text-align:center;position:relative;transform:scaleY(1.45)}   /* 表格小字与正文小字同一字形 */
+.tqh{padding-top:calc(var(--u)*.04)}
+
+.tcol{overflow:visible;border:0!important;margin:0!important}
+.tvl{border-left:1px solid var(--line)!important}
+.tvl1{box-shadow:inset 1px 0 0 var(--line)}
+/* 按栏横排（无年份表头之页）：每栏一条，条内各人自右向左排 */
+.trows{writing-mode:horizontal-tb;width:calc(var(--U)*13.4);height:calc(var(--u)*var(--g));font-family:var(--bookfont,"IMing"),"IMing","Songti TC",serif}
+.trow{display:flex;flex-direction:row-reverse;border-bottom:1px solid var(--line);box-sizing:border-box}.trow:last-child{border-bottom:0}
+.tslot{writing-mode:vertical-rl;height:100%;flex:none}
+.tcolup{position:relative}.tup{position:absolute;left:0;right:0;display:flex;flex-direction:row;align-items:center;writing-mode:vertical-rl}
+.tcolwrap{display:flex;flex-direction:row}
+.tnb{display:flex;flex-direction:row;margin-top:calc(var(--u)*.05)}
+/* 名下小注照刻板：人名居行格正中，小注自行格右沿起排（单行即在右半） */
+.tcolwrap{align-items:flex-start;min-inline-size:0}
+.tcolwrap{inline-size:auto;block-size:auto;min-block-size:calc(var(--u)*var(--P,1)*2);align-items:flex-start!important}
+.tcolwrap>.tn{margin-right:calc(var(--u)*(var(--P,1)*2 - .78)/2)}   /* 人名居最右两半行正中；名下小行各占一半行 */
+.tnm2{block-size:calc(var(--u)*var(--P,1)*2);align-items:center}   /* 人名占两半行、居中（即表头两小列中缝） */
+.tflat .tn{inline-size:calc(var(--u)*.78*var(--fy,1));transform:scaleY(var(--fy,1))}
+.tfy .tt{inline-size:calc(var(--u)*.78*var(--fy,1));transform:scaleY(calc(1.45*var(--fy,1)))}
+.tfy .tn{inline-size:calc(var(--u)*.78*var(--fy,1));transform:scaleY(var(--fy,1))}
+.tnb2{margin-top:calc(var(--u)*.08)}
+</style>
+</head>
+<body class="dou">
+<header class="gj-head">
+  <h1 class="gj-title"><span class="gj-seal">東臺</span>東臺縣志<span class="gj-sub">總纂　周　右　·　分編　蔡復午等　·　嘉慶二十二年刊本</span></h1>
+  <select id="vsel"></select>
+  <select id="psel"></select>
+  <button id="bdou" class="on" title="显示/隐藏句读">句读</button>
+  <button id="bimg" title="并排显示高清原图">原图</button><select id="fsel" title="书页字体"><option value="IMing">I.明體</option><option value="GenYoMin">源樣明體</option></select><button id="bside" class="on" title="展开/收起右侧译文">译文</button>
+  <button id="bprev">上一叶</button><button id="bnext">下一叶</button>
+  <span class="sp"></span><span id="hint">点字选句 · 右侧对照译文</span><span id="thm"></span>
+</header>
+<main>
+  <div id="book"></div>
+  <aside id="side"><h2><span id="sideh">译文</span><button id="bfold" class="gj-btn" title="收起译文栏">收起 ›</button></h2><div id="tr"></div></aside>
+</main>
+<script src="data/index.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const E = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+let V = null, PI = 0, ACT = -1;
+const PER = 2;   // 每屏显示两个半叶（一叶）
+// 仿古数字：阿拉伯数字→汉字（一二三…，十、百）
+const CN = "〇一二三四五六七八九";
+function cn(n) { n = +n; if (!n) return "〇"; let s = "";
+  const b = Math.floor(n / 100), t = Math.floor(n % 100 / 10), o = n % 10;
+  if (b) s += CN[b] + "百"; if (t) s += (t === 1 && !b ? "" : CN[t]) + "十"; else if (b && o) s += "〇"; if (o) s += CN[o]; return s; }
+function volCN(v) { const m = v.match(/卷(\d+)(?:-(\d+))?/); return m ? "卷" + cn(m[1]) + (m[2] ? "至" + cn(m[2]) : "") : v; }
+// 篇名简写：各图并作「圖」，「纂志銜名」作「銜名」，去重后全列
+function secShort(a) { return [...new Set((a || []).map(x => /圖$/.test(x) ? "圖" : x === "纂志銜名" ? "銜名" : x))].join("・"); }
+function pageLabel(pg) { const a = (pg.head || "").split("　").filter(Boolean); return a.length >= 3 ? a.slice(-2).join("　") + "葉" : (a.length ? a.join("　") : "封面"); }
+// 多卷合一的数据卷（parts）在下拉框中按「卷之X」拆开，值为「数据卷|首页」
+const juanCN = j => j.replace(/^卷之/, "卷");
+(window.VOLS || []).forEach(v => (v.parts && v.parts.length > 1)
+  ? v.parts.forEach(pt => $("vsel").add(new Option(`${juanCN(pt.juan)}　${secShort(pt.sections)}`, `${v.vol}|${pt.first}`)))
+  : $("vsel").add(new Option(`${volCN(v.vol)}　${secShort(v.sections)}`, v.vol)));
+document.documentElement.classList.add("gj-wait");
+function syncVsel() {   // 翻页时下拉框显示当前所在的卷
+  const S = $("vsel"), pg = V && V.pages[PI]; if (!pg) return;
+  const j = (pg.head || "").split("　")[1] || "";
+  const opt = [...S.options].find(o => o.value.startsWith(V.vol + "|") && o.text.startsWith(juanCN(j))) || [...S.options].find(o => o.value === V.vol || o.value.startsWith(V.vol + "|"));
+  if (opt && S.value !== opt.value) S.value = opt.value;
+  // 收起时只显示「卷几　当前篇名」
+  const hp = (pg.head || "").split("　"), isJ = /^卷之/.test(hp[1] || "");
+  const sec = (isJ ? hp[2] : hp[1]) || "";   // 卷首各序等版心无「卷之X」，第二项即篇名
+  S.dataset.label = (isJ ? juanCN(hp[1]) : volCN(V.vol)) + (sec ? "　" + sec : "");
+  document.documentElement.classList.remove("gj-wait");
+  // 叶下拉只列当前「卷之X」的叶（多卷合一时）
+  const multi = [...S.options].some(o => o.value.startsWith(V.vol + "|"));
+  [...$("psel").options].forEach((o, i) => { o.hidden = multi && ((V.pages[i].head || "").split("　")[1] || "") !== j; });
+}
+gjThemeBar($("thm"));
+function loadVol(v, p) {
+  const s = document.createElement("script");
+  s.src = `data/${v}.js?${Date.now()}`;
+  s.onload = () => { V = window.VOL; $("psel").innerHTML = ""; V.pages.forEach((pg, i) => $("psel").add(new Option(pageLabel(pg).replace("葉", "葉") + (i > 0 && V.pages[i - 1].head === pg.head ? "（後半）" : (V.pages[i + 1] && V.pages[i + 1].head === pg.head ? "（前半）" : "")), i)));
+    PI = p != null ? Math.max(0, V.pages.findIndex(x => x.p === p)) : 0; ACT = -1; LEAVES = []; S2P = null; renderTr(); render(); };
+  document.body.appendChild(s);
+}
+// 自绘句读符号：实心、偏大，统一风格（句号圆圈、逗号带尾实点、顿号实点）
+const PUSVG = {
+  "。": '<svg viewBox="0 0 10 10"><circle cx="5" cy="5" r="3.4" fill="none" stroke="currentColor" stroke-width="2"/></svg>',
+  "，": '<svg viewBox="0 0 10 10"><circle cx="4.2" cy="4.2" r="2.6" fill="currentColor"/><path d="M6.4 4.6 Q6.6 8.2 3.2 9.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>',
+  "、": '<svg viewBox="0 0 10 10"><path d="M2.6 3.0 Q6.8 4.0 7.6 7.2 Q4.0 7.6 2.6 3.0Z" fill="currentColor" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>',
+  "；": '<svg viewBox="0 0 10 10"><circle cx="5" cy="2.6" r="1.7" fill="currentColor"/><circle cx="5" cy="6.4" r="1.7" fill="currentColor"/><path d="M6.4 6.6 Q6.4 8.8 4 9.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>',
+  "：": '<svg viewBox="0 0 10 10"><circle cx="5" cy="2.8" r="1.8" fill="currentColor"/><circle cx="5" cy="7.2" r="1.8" fill="currentColor"/></svg>'
+};
+// 传统句读：句末（。？！）用圈「。」，句中停顿（，、；：）一律用点「、」；引号书名号等不出
+const TRAD = { "。": "。", "？": "。", "！": "。", "，": "、", "、": "、", "；": "、", "：": "、" };
+function puMark(c) { const t = TRAD[c]; return t ? `<i class="pm">${PUSVG[t]}</i>` : ""; }
+function mk(ch, t, side, k) {
+  const sid = side ? (t[side + "i"] || {})[k] : t.i, pu = side ? (t[side + "u"] || {})[k] : t.u;
+  const marks = pu ? [...new Set([...pu].map(puMark).filter(Boolean))].slice(-1).join("") : "";
+  return { sid, pu: marks ? `<span class="pu">${marks}</span>` : "" };
+}
+// 表格式：一页里有两列以上用「｜」分格的，按表格排——各列切成格，同一行的格横向对齐，行高取该行最长格
+function isTable(pg) { return pg.cols.filter(c => c.t.some(t => t.sep)).length >= 2; }
+function cellUnits(ts) { let n = 0; for (const t of ts) { if (t.c !== undefined || t.sp) n += 1; else if (t.s) n += t.s.length / 2; else if (t.n) n += Math.max(t.n.length, t.m.length); } return Math.max(n, 1); }
+function tableNeed(pg) {
+  const rows = pg.cols.filter(c => c.t.some(t => t.sep)).map(c => { const cells = [[]]; c.t.forEach(t => t.sep ? cells.push([]) : cells[cells.length - 1].push(t)); return cells; });
+  const R = Math.max(0, ...rows.map(r => r.length));
+  return Array.from({ length: R }, (_, i) => Math.max(1, ...rows.map(r => r[i] ? cellUnits(r[i]) : 1)));
+}
+function tableK(FWU, kU) {
+  V._tk = 9; const ks = [];
+  V.pages.forEach((pg, i) => {
+    if (!isTable(pg)) return;
+    const n = Math.max(10, pg.cols.length); pg._cw = FWU / kU / n; pg._fw = FWU / kU; pg._kcap = 9;
+    const nb = V.pages[i % 2 ? i - 1 : i + 1];
+    tableHtml(pg, nb && nb !== pg ? nb : null); ks.push([pg._knat || 9, pg.p, pg._tight]);
+  });
+  ks.sort((a, b) => a[0] - b[0]); V._tkList = ks.slice(0, 12);
+  V._tk = ks.length ? ks[0][0] : 9;
+}
+function tableHtml(pg, other) {
+  // 按原刻高清图逐笔量（p0143：正文一格 113px，人名字宽约 76px、小注字宽约 65px）：人名约 0.7 格，小注约 0.58 格（并非半字）；年份行占版框 0.093，余行等高；
+  // 小注每小行 3 字、从人名第二字起排在人名左侧；各列宽随内容（人名＋小注行数），自右向左排，余白留在左端。
+  // 刻板逻辑：一行格宽 W，人名居中；小注每小行占半格，先右后左，单行靠右；小注末字落到格底。
+  // 全页统一比例 K：先按 K=1 排一遍量出各格所需高、各列所需宽，再取能让全页放下且铺满版框的 K，大字小字一同缩放后重排。
+  // 字形尺寸按刻本实测（工具/字形统计.py）：大字字距 NAME 0.78 格；小字字距 NP 0.76、每小行宽 NOTEW 0.5
+  // 网格排版（照雕版）：一个「格位」宽 SLOT＝表头两小列之宽（p0140 实测 1.28 格）；小注每小行、表头每小列各占半格位；
+  // 人名居格位正中（对齐表头两小列中缝），各列按所占格位数自右向左紧排，余白留在左端，不摊、不缩。
+  const CONT = 1.2;   // 承上页续注（无人名）的起排缩进，格
+  let K = 1, NAME = 0.78, NOTE = 0.78, NP = 0.78, GAP = 0, SLOT = 1, NOTEW = 1, W = 1;   // 宽度以「行」计：人名一行、小注每小行一行、表头一行（两小列）；行宽 P＝版框宽÷本页总行数（见下）
+  const setK = k => { K = k; NAME = 0.78 * k; NP = 0.76 * k; };
+  const rows = pg.cols.map(c => { const cells = [[]]; c.t.forEach(t => t.sep ? cells.push([]) : cells[cells.length - 1].push(t)); return { col: c, cells, tab: c.t.some(t => t.sep) }; });
+  // 【出框:字】（如選舉表「恩科」的恩）：从格内取出，顶出版框置于本列上方，套抬头凸框
+  rows.forEach(r => { r.out = []; r.cells.forEach((cl, k) => { r.cells[k] = cl.filter(t => (t.k === "出框" && t.c !== undefined) ? (r.out.push(t), false) : true); }); });
+  const REIGN = /^(明|宋|元|國朝|洪武|建文|永樂|洪熙|宣德|正統|景泰|天順|成化|宏治|弘治|正德|嘉靖|隆慶|萬歴|萬曆|泰昌|天啓|崇禎|順治|康熙|雍正|乾隆|嘉慶|寶慶|咸淳|紹興|淳熙|嘉定|淳祐|景定|至正|至元|延祐)$/;
+  // 首格是年份／科名／年号才算有表头格
+  const c0 = rows.filter(r => r.tab).map(r => r.cells[0].filter(t => t.c !== undefined).map(t => t.c).join("")).filter(s => s);
+  const yrLike = c0.filter(s => s.length <= 1 || REIGN.test(s) || /[年科間]/.test(s)).length;
+  let hasHead = !c0.length || yrLike >= c0.length / 2;
+  // 录文未单列年号栏的页（如 p0282–p0284：人名在首格）：刻本顶上实有一条年号栏，人名一律在横线以下。
+  // 补一格年号栏：格首连写的年号（「洪武繆思敬」的洪武）、整行只有年号或朝代名的（「明」「永樂」）移入年号栏；
+  // 单独一行的年号（非朝代名）移到下一行的年号栏（刻本刻在其下那人的头顶），本行空出不占宽。
+  const addHead = !hasHead;
+  if (addHead) {
+    const empty = cl => !cl.some(t => t.c !== undefined || t.n || t.s);
+    rows.forEach(r => {
+      if (!r.tab) return;
+      const c = r.cells[0], ch = c.filter(t => t.c !== undefined), s = ch.map(t => t.c).join("");
+      let hd = [];
+      if (REIGN.test(s) && r.cells.slice(1).every(empty)) { hd = c; r.cells[0] = []; }
+      else if (ch.length > 2 && REIGN.test(ch[0].c + ch[1].c)) { hd = [ch[0], ch[1]]; r.cells[0] = c.filter(t => t !== ch[0] && t !== ch[1]); }
+      r.cells.unshift(hd);
+    });
+    for (let k = 0; k < rows.length - 1; k++) {
+      const r = rows[k], nx = rows[k + 1];
+      if (!r.tab || !nx.tab) continue;
+      const s = r.cells[0].filter(t => t.c !== undefined).map(t => t.c).join("");
+      if (s && !/^(明|宋|元|國朝)$/.test(s) && r.cells.slice(1).every(empty) && empty(nx.cells[0])) { nx.cells[0] = r.cells[0]; r.cells[0] = []; r.blank = 1; }
+    }
+    hasHead = true;
+  }
+  const R = Math.max(...rows.filter(r => r.tab).map(r => r.cells.length), (other && isTable(other)) ? tableNeed(other).length + (other._addHead ? 1 : 0) : 0);
+  pg._addHead = addHead;
+  const g = V.grid, head = 0.093 * g, body = (g - head) / Math.max(1, R - 1);
+  const H0 = hasHead ? head : body;
+  const H = i => i === 0 ? H0 : body;
+  const parse = ts => { const nm = [], notes = []; ts.forEach(t => { if (t.c !== undefined) nm.push(t); else if (t.sp) nm.push(t); else if (t.s) notes.push(...t.s.map((c, j) => ({ c, sid: (t.si || {})[j], pu: (t.su || {})[j] }))); else if (t.n) { [...t.n.map((c, j) => ({ c, sid: (t.ni || {})[j], pu: (t.nu || {})[j] })), ...t.m.map((c, j) => ({ c, sid: (t.mi || {})[j], pu: (t.mu || {})[j] }))].forEach(x => notes.push(x)); } }); return { nm, notes }; };
+  const ch = (o, cls) => `<i class="${cls}"${o.sid != null ? ` data-s="${o.sid}"` : ""}>${E(o.c)}${o.pu ? `<span class="pu">${[...o.pu].map(puMark).join("")}</span>` : ""}</i>`;
+  const entryHtml = (ts, i, key) => {
+    const spec = (pg.tl || {})[key];
+    const { nm, notes } = parse(ts);
+    // 表头（年份／科名）照刻本用小字，两字一小列，自右向左（如「洪武／二十／五年」）
+    if (i === 0 && !notes.length && nm.some(t => t.c !== undefined) && !/^(明|宋|元|國朝)$/.test(nm.filter(t => t.c !== undefined).map(t => t.c).join(""))) {   // 朝代名在年号栏仍为大字（下文按人名排）
+      // 记录可指定每小列字数（split）与纵向压扁（fy），照刻本
+      const cs = nm.filter(t => t.c !== undefined), cols = [], hs = (spec && spec.split) || null, fy = (spec && spec.fy) || 1;
+      if (hs) { let a = 0; hs.forEach(n => { cols.push(cs.slice(a, a + n)); a += n; }); if (a < cs.length) cols.push(cs.slice(a)); }
+      else for (let a = 0; a < cs.length; a += 2) cols.push(cs.slice(a, a + 2));
+      const mx = Math.max(...cols.map(c => c.length));
+      return { w: Math.max(2, cols.length), h: mx * NP * fy, html: `<span class="te${fy < 1 ? " tfy" : ""}"${fy < 1 ? ` style="--fy:${fy}"` : ""}><span class="tnt2 thd">${cols.map(c => `<b>${c.map(t => ch({ c: t.c, sid: t.i, pu: t.u }, "tt")).join("")}</b>`).join("")}</span></span>` };
+    }
+    // 原刻表内两字人名，两字间空一格（如「李　梧」「黃　杏」「劉　潘」）
+    if (i > 0 && nm.length === 2 && nm.every(t => t.c !== undefined && t.c !== "□")) nm.splice(1, 0, { sp: 1 });
+    const cap = i === 0 ? 2 : Math.max(1, Math.floor((H(i) - 0.07) / NAME + 0.02));   // 表头照原刻每列两字；正文格可容字数（上下留白共 0.07 格）
+    // 人名／职名：六字以内照原刻排成一列（超出格高则整列略缩）；更长的才折列
+    let nz = 1, ncol = 1;
+    // 年份／科名行照原刻每列两字折排（如「嘉慶／元年／丙辰」）；正文格内的职名六字以内才整列略缩
+    if (nm.length > cap) { if (i > 0 && nm.length <= 6) nz = cap / nm.length; else ncol = Math.ceil(nm.length / cap); }
+    const nameH = nm.map(t => t.sp ? '<i class="tn"></i>' : ch({ c: t.c, sid: t.i, pu: t.u }, t.sm ? "tt" : "tn")).join("");
+    // 字数多于格高所容（如「東臺場大使」）：照刻本字宽不变、上下压扁排满格高（--fy 为纵向比例）
+    const nmBox = nm.length ? `<span class="tnm2${nz < 1 ? " tflat" : ""}${ncol > 1 ? " twrap" : ""}" style="inline-size:calc(var(--u)*${(cap * NAME + 0.02).toFixed(3)})${nz < 1 ? `;--fy:${nz.toFixed(3)}` : ""}">${nameH}</span>` : "";
+    // 有逐格记录的，照原刻：below＝名下、beside＝名左、alone＝无名续注；split 为各小行字数（先右后左）；start 为小注起排对齐的人名字位；gap 为人名中空格数
+    if (spec && notes.length && spec.fy && spec.fy < 1 && !ts._fy) {   // 刻本此格挤刻：小字（及人名）纵向压扁，比例照记录
+      ts._fy = 1; const r0 = entryHtml(ts, i, key); delete ts._fy;
+      return { w: r0.w, h: r0.h * spec.fy, html: r0.html.replace('<span class="te">', `<span class="te tfy" style="--fy:${spec.fy}">`) };
+    }
+    if (spec && notes.length) {
+      if (spec.gap != null && i > 0) { const real = nm.filter(t => !t.sp); if (real.length === 2) { nm.length = 0; nm.push(real[0]); for (let g = 0; g < spec.gap; g++) nm.push({ sp: 1 }); nm.push(real[1]); } }
+      const nameH2 = nm.map(t => t.sp ? '<i class="tn"></i>' : ch({ c: t.c, sid: t.i, pu: t.u }, t.sm ? "tt" : "tn")).join("");
+      // 分行照记录；小注后来并入的字（记录字数不足）按该格最长小行续排
+      let sp = spec.split && spec.split.length ? spec.split.slice() : [notes.length];
+      { let s = sp.reduce((a, b) => a + b, 0); const per = Math.max(...sp);
+        if (s > notes.length) { const o = []; let r = notes.length; for (const x of sp) { if (r <= 0) break; o.push(Math.min(x, r)); r -= x; } sp = o; }   // 记录多于实际（后补「；」拆人）：按记录分行截取
+        else while (s < notes.length) { const k = Math.min(per, notes.length - s); sp.push(k); s += k; } }
+      const ls = []; let k0 = 0; sp.forEach(n => { ls.push(notes.slice(k0, k0 + n)); k0 += n; });
+      const blk = ls.map(l => `<b>${l.map(o => ch(o, "tt")).join("")}</b>`).join("");
+      if (spec.pos === "below+top") {   // 刻本：前 belowL 小行接名下，其余小行移到人名左侧，自 sideStart 字位（0＝格顶）起排
+        const bl = spec.belowL != null ? spec.belowL : 2, ss = spec.sideStart || 0;
+        const B = ls.slice(0, bl), S = ls.slice(bl);
+        // sideStarts：旁行逐行起排字位（照原刻各行实测），缺省都用 sideStart
+        const st = j => (spec.sideStarts && spec.sideStarts[j] != null) ? spec.sideStarts[j] : ss;
+        const bH = B.map(l => `<b>${l.map(o => ch(o, "tt")).join("")}</b>`).join("");
+        const sH = spec.sideStarts ? S.map((l, j) => `<span class="tnt2 ttop" style="margin-top:calc(var(--u)*${(st(j) * NAME).toFixed(3)})"><b>${l.map(o => ch(o, "tt")).join("")}</b></span>`).join("")
+          : (S.length ? `<span class="tnt2 ttop" style="margin-top:calc(var(--u)*${(ss * NAME).toFixed(3)})">${S.map(l => `<b>${l.map(o => ch(o, "tt")).join("")}</b>`).join("")}</span>` : "");
+        const bmax = Math.max(0, ...B.map(l => l.length)), sh = Math.max(0, ...S.map((l, j) => st(j) * NAME + l.length * NP));
+        return { w: Math.max(2, B.length) + S.length, h: Math.max(nm.length * NAME + bmax * NP, sh),
+          html: `<span class="te"><span class="tcolwrap tbelow">${nameH2}<span class="tnt2 tnb2">${bH}</span></span>${sH}</span>` };
+      }
+      if (spec.pos === "right") {   // 小字在右、大字在左（如表头「〔辛酉〕科」）
+        const lmax = Math.max(...ls.map(l => l.length));
+        const st = spec.start || 0;   // 注在名右：自人名第 start 字位起排
+        // 刻本：名右小注收在人名所在一列（两半行）之内，人名居左半、注居右半；多于一行才向右另占半行
+        const wr = nm.length ? Math.max(2, 1 + ls.length) : ls.length;
+        return { w: wr, h: Math.max(nm.length * NAME, st * NAME + lmax * NP), html: `<span class="te"><span class="tnt2 ttop" style="margin-top:calc(var(--u)*${(st * NAME).toFixed(3)})">${blk}</span>${nm.length ? `<span class="tnm2" style="block-size:calc(var(--u)*var(--P,1)*${wr - ls.length})">${nameH2}</span>` : ""}</span>` };
+      }
+      if (spec.pos === "below+beside") {   // 如「副使」两字在名下，籍贯排在名左
+        let bn = spec.belowN || 2, used = 0, kk = 0; while (kk < sp.length && used < bn) { used += sp[kk]; kk++; }
+        const bl = ls.slice(0, kk).map(l => `<b>${l.map(o => ch(o, "tt")).join("")}</b>`).join("");
+        const sl = ls.slice(kk).map(l => `<b>${l.map(o => ch(o, "tt")).join("")}</b>`).join("");
+        const bmax = Math.max(0, ...ls.slice(0, kk).map(l => l.length)), smax = Math.max(0, ...ls.slice(kk).map(l => l.length));
+        return { w: 2 + (ls.length - kk), h: Math.max(nm.length * NAME + bmax * NP, smax * NP), html: `<span class="te"><span class="tcolwrap">${nameH2}<span class="tnt2 tnb2">${bl}</span></span><span class="tnt2 tside">${sl}</span></span>` };
+      }
+      const lmax = Math.max(...ls.map(l => l.length));
+      if (spec.pos === "below") return { w: Math.max(2, ls.length), h: nm.length * NAME + lmax * NP, html: `<span class="te"><span class="tcolwrap">${nameH2}<span class="tnt2 tnb2">${blk}</span></span></span>` };
+      // 照记录：小注自人名第 start 字位起排；无名续注（承上页）按小注缩进写法，自格顶下 CONT 格起（刻本 p0139→p0140 实测约 1.2 格），不顶格
+      const stU = nm.length ? (spec.start != null ? spec.start : 1) * NAME : CONT;
+      return { w: (nm.length ? 2 : 0) + ls.length, h: Math.max(nm.length * NAME, stU + lmax * NP), html: `<span class="te">${nm.length ? `<span class="tnm2">${nameH2}</span>` : ""}<span class="tnt2 ttop" style="margin-top:calc(var(--u)*${stU.toFixed(3)})">${blk}</span></span>` };
+    }
+    // 短注（两字以内，如「副使」「有傳」）接在人名正下方；其余小注排在人名左侧，从人名第二字起，
+    // 每小行字数按格内余高定，再按字数平均分行（照原刻：職官表多三字一行，選舉表格高则一行五六字）
+    if (notes.length && notes.length <= 2 && nm.length) {
+      const below = `<span class="tnb">${notes.map(o => ch(o, "tt")).join("")}</span>`;
+      return { w: 2 * ncol, h: nm.length * NAME * nz + NP, html: `<span class="te"><span class="tcolwrap"${nz < 1 ? ` style="zoom:${nz.toFixed(3)}"` : ""}>${nameH}${below}</span></span>` };
+    }
+    // 小注起排：与人名第二个实字齐（两字名中间空一格，故齐第三格；单字名亦低一字），无人名的续注低半格
+    const realIdx = nm.map((t, k) => t.sp ? -1 : k).filter(k => k >= 0);
+    const off = nm.length ? NAME * (realIdx.length > 1 ? realIdx[1] : 1) : CONT;
+    // 選舉表照原刻：小注接在人名正下方，排成右左两小行（字多再加行）
+    if (/選舉/.test(pg.head) && nm.length && notes.length) {
+      const roomB = Math.max(1, Math.floor((H(i) - nm.length * NAME - 0.07) / NP));
+      const nL = Math.max(Math.min(2, notes.length), Math.ceil(notes.length / roomB)), perB = Math.ceil(notes.length / nL);
+      const ls = []; for (let a = 0; a < notes.length; a += perB) ls.push(notes.slice(a, a + perB));
+      const blk = `<span class="tnt2 tnb2">${ls.map(l => `<b>${l.map(o => ch(o, "tt")).join("")}</b>`).join("")}</span>`;
+      return { w: Math.max(2 * ncol, ls.length), h: nm.length * NAME + perB * NP, html: `<span class="te"><span class="tcolwrap">${nameH}${blk}</span></span>` };
+    }
+    const room = Math.max(1, Math.floor((H(i) - 0.07) / NP));
+    const nLines = notes.length ? Math.ceil(notes.length / room) : 0, per = nLines ? Math.ceil(notes.length / nLines) : 0;
+    const lines = []; for (let a = 0; a < notes.length; a += per) lines.push(notes.slice(a, a + per));
+    const noteH = lines.map(l => `<b>${l.map(o => ch(o, "tt")).join("")}</b>`).join("");
+    return { w: (nm.length ? 2 * ncol : 0) + lines.length, h: Math.max(Math.min(nm.length, cap) * NAME, per * NP), html: `<span class="te">${nmBox}${lines.length ? `<span class="tnt2 tside">${noteH}</span>` : ""}</span>` };
+  };
+  // 一格多人（定稿以「；」分隔）：各人自右向左并排
+  let CI = 0;
+  const cellHtml = (ts, i) => {
+    const groups = [[]];
+    ts.forEach(t => { if (t.c === "；") groups.push([]); else groups[groups.length - 1].push(t); });
+    const es = groups.filter(g => g.length).map((g, e) => entryHtml(g, i, `c${CI + 1}r${addHead ? i - 1 : i}e${e}`));   // 补了年号栏的页，记录键仍按原格序
+    return { es, w: es.reduce((a, e) => a + e.w, 0), h: Math.max(0, ...es.map(e => e.h || 0)), html: `<div class="tq${i === 0 ? " tqh" : ""}" style="--rh:${H(i).toFixed(3)}">${es.map(e => e.html).join("")}</div>` };
+  };
+  // 先算各列内容宽，再把版框余宽平均分给各表列（原刻各列铺满半叶，内容多的列更宽）
+  const build = () => rows.map((r, ri) => { CI = ri; return r.tab ? Array.from({ length: R }, (_, i) => cellHtml(r.cells[i] || [], i)) : null; });
+  const fixedW0 = rows.filter(r => !r.tab).length * (pg._cw || 1.34), availW0 = (pg._fw || 14.8) - fixedW0;
+  let built = build();
+  {   // 求全页统一比例：纵向各格放得下（扣上下留白 0.25），横向铺满版框；限 0.55–1.35
+    // 所有正文格都放得下（不让个别格变形）；表头格放不下时另行等比缩小
+    let kv = 9; const tight = [];
+    built.forEach((cs, ri) => cs && cs.forEach((c, i) => { if (i > 0 && c.h > 0) { const v = (H(i) - 0.25) / c.h; if (v < kv) kv = v; tight.push([v, ri + 1, i]); } }));
+    pg._tight = tight.sort((a, b) => a[0] - b[0]).slice(0, 3);
+    const s0 = built.reduce((a, cs) => a + (cs ? Math.max(NAME, ...cs.map(c => c.w)) + GAP + 0.15 : 0), 0);
+    pg._knat = Math.max(0.4, Math.min(1.35, kv, s0 ? availW0 / s0 : 1));
+    const k = 1;   // 字号按刻本实测固定（人名约 0.77 格、小注约 0.6 格），全书一致，不随页缩放
+    if (Math.abs(k - 1) > 0.01) { setK(k); built = build(); }
+  }
+  // 雕版网格：半叶分若干「半行」（正常 20），大字占 2 半行居中，小字每小行占 1 半行；各列半行数取各格最多者，自右向左紧排
+  const lines = built.map((cs, ri) => rows[ri].blank ? 0 : cs ? Math.max(2, ...cs.map(c => c.w)) : 2);
+  // 全书半叶版框同宽（FWU，见 render）：表列按内容宽分配；余宽均分，不足则各列等比收窄（格内照原刻挤刻，不缩字号）
+  const nT = built.filter(Boolean).length || 1, fixedW = rows.filter(r => !r.tab).length * (pg._cw || 1.34);
+  const availW = (pg._fw || 14.8) - fixedW, nLines = lines.reduce((a, b) => a + b, 0) || 1;
+  pg._hcTotal = nLines;   // 本页所需半行数（含标题等非表格列，各 2 半行）
+  // 半行宽：每页按自身所需半行数铺满版框（刻本各页各自排满）；内容不足 14 半行的收尾页按标准 20 半行排，余白留左（如 p0132）
+  const T = nLines >= 14 ? nLines : 20, P = (pg._fw || 14.8) / T;
+  const cw0 = lines.map(n => n * P), sum0 = cw0.reduce((a, b) => a + b, 0);
+  const extra = 0, shrink = 1;   // 网格：半行宽已按整叶定，不摊不缩，余白留在左端
+  return rows.map((r, ri) => {
+    if (r.blank) return "";
+    if (!r.tab) {   // 非表格列（标题、表头、「國朝」等）：有竖线记录的整列画左侧竖线
+      const h = colHtml(r.col, pg).replace('style="', `style="width:calc(var(--u)*${(2 * P).toFixed(3)});--cw:${(2 * P).toFixed(3)};`);
+      return pg.tln && (pg.tln.v || []).some(e => e.c === ri + 1) ? h.replace('<div class="col', '<div class="col tvl1') : h;
+    }
+    const lead = r.col.lead - r.col.up;
+    const cs = built[ri];
+    const w = (cw0[ri] + extra) * shrink;
+    // 界线：有逐页记录（表格线条_*.json）的照记录画——v 竖线在第 c 行左侧、hx 某格下沿不画、hadd 格内另加横线；无记录的按旧规（選舉表每列有竖线）
+    const L = pg.tln, c1 = ri + 1, inR = (x, a) => x >= a[0] && x <= a[1];
+    const vl = L ? "" : (/選舉/.test(pg.head) ? " tvl" : "");
+    const cellSty = i => {
+      if (!L) return "";
+      let s = "";
+      const ii = addHead ? i - 1 : i;   // 补了年号栏的页：记录格序比渲染格序少一
+      if ((L.v || []).some(e => e.c === c1 && (inR(ii, e.r) || (addHead && i === 0 && e.r[0] === 0)))) s += "box-shadow:inset 1px 0 0 var(--line);";
+      if ((L.hx || []).some(e => e.r === ii && inR(c1, e.c))) s += "border-bottom-color:transparent;";
+      return s;
+    };
+    const adds = i => !L ? "" : (L.hadd || []).filter(e => e.r === (addHead ? i - 1 : i) && inR(c1, e.c)).map(e => `<i class="thadd" style="top:${(100 * (e.y ?? (e.pos === "top" ? 0.17 : 0.5))).toFixed(1)}%"></i>`).join("");
+    const up = r.out.length ? `<span class="tai" style="--upn:${r.out.length};top:calc(var(--u)*${-r.out.length} - 3px)"></span><span class="tai2" style="--upn:${r.out.length};top:calc(var(--u)*${-r.out.length} - 1px)"></span><span class="tup" style="top:calc(var(--u)*${-r.out.length})">${r.out.map(o => ch({ c: o.c, sid: o.i, pu: o.u }, "tn")).join("")}</span>` : "";
+    return `<div class="col tcol${vl}${r.out.length ? " tcolup" : ""}" style="--tk:${K.toFixed(3)};--P:${P.toFixed(4)};margin-top:calc(var(--u)*${lead});width:calc(var(--u)*${w.toFixed(3)})">${up}${cs.map((c, i) => `<div class="tcell2" style="inline-size:calc(var(--u)*${H(i).toFixed(3)});${cellSty(i)}">${adds(i)}${c.html}</div>`).join("")}</div>`;
+  }).join("");
+}
+function colHtml(col, pg) {
+  let h = "";
+  for (const t of col.t) {
+    if (t.sp) { h += '<i class="c"></i>'; continue; }
+    if (t.x) { h += `<span class="x">【${E(t.x)}：${E(t.v)}】</span>`; continue; }
+    if (t.c !== undefined) {
+      const { sid, pu } = mk(t.c, t), cls = { "框": "k", "括框": "kk", "阴": "y", "大": "b", "中": "m", "出框": "k cq" }[t.k] || "";
+      h += `<i class="c ${cls}"${sid != null ? ` data-s="${sid}"` : ""}>${E(t.c === "■" ? "　" : t.c)}${pu}</i>`;
+      continue;
+    }
+    if (t.s) { h += `<span class="ss">${t.s.map((c, k) => { const { sid, pu } = mk(c, t, "s", k); return `<i${sid != null ? ` data-s="${sid}"` : ""}>${E(c)}${pu}</i>`; }).join("")}</span>`; continue; }
+    if (t.n) {
+      const side = s => t[s].map((c, k) => { const { sid, pu } = mk(c, t, s, k); return `<i${sid != null ? ` data-s="${sid}"` : ""}>${E(c)}${pu}</i>`; }).join("");
+      // 小行各自的起点：^ 抬头（高出版框）或【左起:N】（框内第 N 格），相对本列起点换算
+      const base = col.lead - col.up;
+      const off = (up, st) => up ? -up - base : (st != null ? (st < 1 ? st - 1 : st - 1) - base : 0);
+      const no = off(t.nup, null), mo = off(t.mup, t.mst);
+      const sty = (o, up) => (o ? ` style="margin-top:calc(var(--u)*${o})"` : "") + (up ? ` class="tb" data-up="${up}"` : "");
+      h += `<span class="nt"><b${sty(no, t.nup)}>${t.nup ? `<span class="tai" style="--upn:${t.nup}"></span><span class="tai2" style="--upn:${t.nup}"></span>` : ""}${side("n")}</b><b${sty(mo, t.mup)}>${t.mup ? `<span class="tai" style="--upn:${t.mup}"></span><span class="tai2" style="--upn:${t.mup}"></span>` : ""}${side("m")}</b></span>`;
+    }
+    if (t.sep) { h += '<i class="sep"></i>'; continue; }
+  }
+  // 相邻两列都抬头时合并外框（照原刻一条轮廓）：邻列不低于本列，则本侧不画竖线；邻列较低，则本侧竖线只画高出邻列的一段，
+  // 较低一列的顶线伸到高列的竖线为止（外顶线止于高列外竖线；内顶线照常伸出 1px，止于高列内竖线）。列在 DOM 中自右向左排。
+  let tai = "";
+  if (col.up > 0) {
+    const k = pg.cols.indexOf(col), uR = ((pg.cols[k - 1] || {}).up) || 0, uL = ((pg.cols[k + 1] || {}).up) || 0, a = col.up;
+    const side = (u, nm) => `--c${nm}:${Math.min(a, u)};` + (u > a ? `--o${nm}:1;` : "") + (u > 0 ? `--m${nm}:1;` : "");
+    const v = `--upn:${a};${side(uL, "l")}${side(uR, "r")}`;
+    tai = `<span class="tai" style="${v}"></span><span class="tai2" style="${v}"></span>`;
+  }
+  return `<div class="col${col.up > 0 ? " up" : ""}" style="margin-top:calc(var(--u)*${col.lead - col.up})">${tai}${h}</div>`;
+}
+// 一叶 = 前半叶(a, 右) + 版心 + 后半叶(b, 左)；按版心叶码配对
+let LEAVES = [];
+function leafNo(h) { const a = (h || "").split("　"); return a.length >= 4 ? a.slice(1).join("　") : h; }
+function makeLeaves() {
+  LEAVES = []; let i = 0;
+  while (i < V.pages.length) {
+    const p = V.pages[i], q = V.pages[i + 1];
+    if (q && leafNo(q.head) === leafNo(p.head) && !/□\s*$/.test(p.head)) { LEAVES.push([i, i + 1]); i += 2; }
+    else if (q && /□/.test(p.head + q.head) && (i % 2 === 0)) { LEAVES.push([i, i + 1]); i += 2; }
+    else { LEAVES.push([i]); i += 1; }
+  }
+}
+function leafOf(pi) { return LEAVES.findIndex(l => l.includes(pi)); }
+const FISH = '<svg viewBox="0 0 40 30" preserveAspectRatio="none"><line x1="0" y1="1" x2="40" y2="1" stroke="currentColor" stroke-width="1.6"/><polygon points="0,4 40,4 40,20 20,11.5 0,20" fill="currentColor"/><polyline points="0,25.5 20,17 40,25.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>';
+function banxin(h) {
+  let a = (h || "").split("　").filter(x => x !== "");   // 東臺縣志　卷之X　篇名　叶码；序跋类只有三段：書名　篇名　叶码
+  if (a.length === 3) a = [a[0], "", a[1], a[2]];
+  return `<div class="bx"><div class="t1">${E(a[0] || "")}</div>${FISH}<div class="t2">${E(a[1] || "")}</div><div class="t3">${E(a[2] || "")}</div><div class="t4w"><div class="t4">${E(a[3] || "")}</div><div class="lw"></div></div></div>`;
+}
+function render() {
+  if (!LEAVES.length || LEAVES.V !== V) { makeLeaves(); LEAVES.V = V; }
+  const B = $("book"); B.innerHTML = "";
+  const li = Math.max(0, leafOf(PI)), lf = LEAVES[li];
+  const pa = V.pages[lf[0]], pb = lf[1] != null ? V.pages[lf[1]] : null;
+  // 全书统一：半叶版框宽 FWU、高 GF 个基准格（U），版心同大；各卷格数不同只改框内字格大小（u = U·GF/格数），
+  // 一页行数多于十列则各列等比收窄，页面尺寸始终不变
+  const GF = 21, FWU = 13.4, kU = GF / V.grid;
+  const sh = document.createElement("div"); sh.className = "sheet"; sh.style.setProperty("--g", V.grid);
+  const fstyle = pg => { const n = Math.max(10, pg.cols.length); pg._cw = FWU / kU / n; pg._fw = FWU / kU; return ` style="--cw:${pg._cw.toFixed(4)};--cols:${n}"`; };
+  // 表格页：全卷统一比例（首次渲染时把本卷所有表格页试排一遍取最小者），每页字号一致
+  [pa, pb].forEach(pg => { if (pg) { pg._kcap = 0; } });
+  { const ts = [pa, pb].filter(pg => pg && isTable(pg)); ts.forEach(pg => { pg._Tleaf = 0; fstyle(pg); tableHtml(pg, pg === pa ? pb : pa); }); const T = Math.max(0, ...ts.map(pg => pg._hcTotal || 0)); ts.forEach(pg => pg._Tleaf = T); }   // 同叶两半页共用半行网格
+  const fr = pg => pg ? `<div class="frame"${fstyle(pg)}>${isTable(pg) ? tableHtml(pg, pg === pa ? pb : pa) : pg.cols.map(c => colHtml(c, pg)).join("")}${cover && pg.p === "0006" ? meta : ""}</div>` : `<div class="frame"></div>`;
+  // 封面（卷01 首叶）：在空出的左栏标注修纂者与版本（网页附加，非原刻文字）
+  const cover = V.vol === "卷01" && (pa.p === "0006" || (pb && pb.p === "0006"));
+  const meta = cover ? `<div class="cover-meta" title="网页附加的著录信息，非原刻文字"><span>總纂　東臺縣知縣周　右</span><span>分編　揀選知縣舉人蔡復午等</span><span class="cm2">嘉慶二十二年刊本</span></div>` : "";
+  if (cover) {   // 封面单独版式：整页三栏，书名大字居中
+    const big = (pa.cols.flatMap(c => c.t).filter(t => t.c).map(t => t.c).join("")) || "東臺縣志";
+    sh.classList.add("cov");
+    sh.innerHTML = `<div class="pnos"><span></span><span>封面</span></div><div class="cov-frame"><div class="cov-col cov-r"></div><div class="cov-col cov-m">${E(big)}</div><div class="cov-col cov-l">${meta}</div></div>`;
+    B.appendChild(sh);
+    const W2 = B.clientWidth - 40, H2 = B.clientHeight - 40;
+    sh.style.setProperty("--u", Math.max(12, Math.min(34, W2 / 18, H2 / (V.grid + 5.3))).toFixed(1) + "px");
+    const im2 = document.createElement("div"); im2.className = "imgs"; im2.innerHTML = `<img loading="lazy" src="img/p${pa.p}.jpg" alt="封面原图">`; B.appendChild(im2);
+    $("psel").value = lf[0]; syncVsel(); markAct(); return;
+  }
+  sh.innerHTML = `<div class="pnos"><span>${pb ? (pb.head === pa.head ? "後半葉" : pageLabel(pb)) : ""}</span><span>${pageLabel(pa)}${pb && pb.head === pa.head ? "　前半葉" : ""}</span></div><div class="ban">${fr(pa)}${banxin(pa.head)}${fr(pb)}</div>`;
+  const W = B.clientWidth - 40, H = B.clientHeight - 40;
+  const U = Math.max(11, Math.min(32, W / (FWU * 2 + 1.8 + 3.9), H / (GF + 5.3))), u = U * kU;
+  sh.style.setProperty("--U", U.toFixed(2) + "px"); sh.style.setProperty("--u", u.toFixed(3) + "px");
+  B.appendChild(sh);
+  const im = document.createElement("div"); im.className = "imgs";
+  im.innerHTML = [pa, pb].filter(Boolean).map(pg => `<img loading="lazy" src="img/p${pg.p}.jpg" alt="p${pg.p} 原图">`).join("");
+  B.appendChild(im);
+  // 表格页内容实宽可能超过预估：按实际宽度再缩一次，整叶不出界
+  const sw = sh.getBoundingClientRect().width, avail = B.clientWidth - 40;
+  if (sw > avail + 1) { const r = avail / sw; sh.style.setProperty("--U", (U * r).toFixed(2) + "px"); sh.style.setProperty("--u", (u * r).toFixed(3) + "px"); }
+  $("psel").value = lf[0];
+  try { history.replaceState(null, "", `?v=${encodeURIComponent(V.vol)}&p=${pa.p}`); } catch (e) {}   // 刷新后回到当前页
+  syncVsel();
+  fitCells();
+  markAct();
+  syncTr();
+}
+// 译文栏跟随当前叶：滚到本叶第一句（当前选中句不在本叶时）
+function syncTr() {
+  const T = $("tr"); if (!T) return;
+  const ids = [...document.querySelectorAll("#book [data-s]")].map(e => +e.dataset.s);
+  if (!ids.length || ids.includes(ACT)) return;
+  const s = T.querySelector(`[data-i="${Math.min(...ids)}"]`);
+  if (s) T.scrollTop = s.offsetTop - T.offsetTop - 8;
+}
+// 表格格子装不下时，整格内容等比缩小（原刻遇此亦挤刻小字）
+function fitCells() {
+  // 新表格：格内放不下的（长小注、长科名），整格等比挤小（原刻亦挤刻）；正常格不动
+  document.querySelectorAll(".tcell2").forEach(c => {
+    const q = c.querySelector(".tq"); if (!q) return; q.style.zoom = ""; q.style.transform = "";
+    const cr = c.getBoundingClientRect(), qr = q.getBoundingClientRect();
+    // 放不下时照原刻挤刻：横向压窄、纵向压扁，字号不变；量格内诸字实际外沿
+    // 量字的排版位置（去掉纵向拉伸的视觉外框：按元素实际 scaleY 还原）
+    let L = 1e9, Rr = -1e9, bot = 0; q.querySelectorAll(".tn,.tt").forEach(e => { const r = e.getBoundingClientRect(); if (!r.width) return; const m = getComputedStyle(e).transform, sy = m && m !== "none" ? Math.abs(parseFloat(m.split(",")[3])) || 1 : 1, hb = r.height / sy, cy = (r.top + r.bottom) / 2; L = Math.min(L, r.left); Rr = Math.max(Rr, r.right); bot = Math.max(bot, cy + hb / 2); });
+    if (bot === 0) return;
+    // 以格右上角为原点等比缩：左缘须回到格内（按右缘到最左字的距离算），下缘须回到格内
+    const sx = Math.max(0.4, Math.min(1, (cr.width + 2) / Math.max(1, cr.right - L))), sy = Math.max(0.4, Math.min(1, (c.clientHeight + 2) / Math.max(1, bot - cr.top)));   // 2px 内不算溢出
+    // 全页已按统一比例 K 排过，此处只兜底真溢出的个别格
+    if (sx < 0.99 || sy < 0.99) {
+      q.style.transformOrigin = "top right";
+      // 表头年份格照原刻刻小（等比），正文格挤刻（分别压）
+      const s = Math.min(sx, sy); q.style.transform = `scale(${s.toFixed(3)})`;   // 只等比缩小，不变形
+    }
+  });
+  // 人名大字一律原大；格内装不下时只压紧小注（照原刻挤刻小注）
+  document.querySelectorAll(".tcell").forEach(c => {
+    c.querySelectorAll(".tnote,.ss,.nt").forEach(x => x.style.zoom = "");
+    const over = () => c.scrollWidth > c.clientWidth + 1 || c.scrollHeight > c.clientHeight + 1;
+    let z = 1; const notes = c.querySelectorAll(".tnote, .tz > .ss, .tz > .nt");
+    while (over() && z > 0.55 && notes.length) { z -= 0.05; notes.forEach(x => x.style.zoom = z.toFixed(2)); }
+  });
+}
+function renderTr() {
+  const T = $("tr");
+  if (!V.sents.length) { T.innerHTML = '<p style="color:var(--mute)">本卷译文尚未完成。</p>'; return; }
+  let lastp = null;
+  T.innerHTML = V.sents.map((s, i) => { const np = s.para !== lastp; lastp = s.para;
+    return `<div class="sent${np ? " para" : ""}" data-i="${i}"><div class="o">${E(s.src)}</div>${s.tr ? `<div class="t">${E(s.tr)}</div>` : ""}${s.note ? `<div class="n">注：${E(s.note)}</div>` : ""}${s.jiao ? `<div class="j">校記：${E(s.jiao)}</div>` : ""}</div>`; }).join("");
+  $("sideh").textContent = `譯文　${volCN(V.vol)}　凡${cn(V.sents.length)}句`;
+}
+function markAct(scrollTr) {
+  document.querySelectorAll("#book .hl").forEach(e => e.classList.remove("hl"));
+  document.querySelectorAll("#tr .act").forEach(e => e.classList.remove("act"));
+  if (ACT < 0) return;
+  document.querySelectorAll(`#book [data-s="${ACT}"]`).forEach(e => e.classList.add("hl"));
+  const s = document.querySelector(`#tr [data-i="${ACT}"]`);
+  if (s) { s.classList.add("act"); if (scrollTr) s.scrollIntoView({ block: "center", behavior: "smooth" }); }
+}
+let S2P = null;   // 句号 → 首次出现的半叶序
+function buildS2P() {
+  S2P = {};
+  V.pages.forEach((pg, pi) => pg.cols.forEach(col => col.t.forEach(t => {
+    const ids = [];
+    if (t.i != null) ids.push(t.i);
+    ["s", "n", "m"].forEach(k => { const o = t[k + "i"]; if (o) ids.push(...Object.values(o)); });
+    ids.forEach(id => { if (!(id in S2P)) S2P[id] = pi; });
+  })));
+}
+function pageOfSent(i) { if (!S2P) buildS2P(); return i in S2P ? S2P[i] : -1; }
+$("book").addEventListener("click", e => { if (!document.body.classList.contains("dou")) return; const el = e.target.closest("[data-s]"); if (!el) return; ACT = +el.dataset.s; if (document.body.classList.contains("fold")) { setFold(false); setTimeout(() => markAct(true), 260); } else markAct(true); });
+$("book").addEventListener("mouseover", e => { if (!document.body.classList.contains("dou")) return; const el = e.target.closest("[data-s]"); document.querySelectorAll("#book .hl2").forEach(x => x.classList.remove("hl2")); if (el && +el.dataset.s !== ACT) document.querySelectorAll(`#book [data-s="${el.dataset.s}"]`).forEach(x => x.classList.add("hl2")); });
+$("tr").addEventListener("click", e => { const el = e.target.closest(".sent"); if (!el) return; ACT = +el.dataset.i; const p = pageOfSent(ACT); if (p >= 0 && leafOf(p) !== leafOf(PI)) { PI = p; render(); } else markAct(); });
+$("vsel").onchange = () => { const [v, p] = $("vsel").value.split("|"); if (V && V.vol === v && p) { PI = Math.max(0, V.pages.findIndex(x => x.p === p)); render(); } else loadVol(v, p); };
+$("psel").onchange = () => { PI = +$("psel").value; render(); };
+$("bprev").onclick = () => { const l = leafOf(PI); if (l > 0) { PI = LEAVES[l - 1][0]; render(); } };
+$("bnext").onclick = () => { const l = leafOf(PI); if (l < LEAVES.length - 1) { PI = LEAVES[l + 1][0]; render(); } };
+try { const f0 = localStorage.getItem("dongtai-font"); if (f0) { document.documentElement.style.setProperty("--bookfont", `"${f0}"`); $("fsel").value = f0; } } catch (e) {}
+$("fsel").onchange = () => { const f = $("fsel").value; document.documentElement.style.setProperty("--bookfont", `"${f}"`); try { localStorage.setItem("dongtai-font", f); } catch (e) {} };
+function setFold(f) { document.body.classList.toggle("fold", f); $("bside").classList.toggle("on", !f); try { localStorage.setItem("dongtai-fold", f ? "1" : "0"); } catch (e) {} if (V) setTimeout(render, 220); }
+$("bside").onclick = () => setFold(!document.body.classList.contains("fold"));
+$("bfold").onclick = () => setFold(true);
+try { if (localStorage.getItem("dongtai-fold") === "1") document.body.classList.add("fold"), $("bside").classList.remove("on"); } catch (e) {}
+$("bdou").onclick = () => { document.body.classList.toggle("dou"); $("bdou").classList.toggle("on"); };
+$("bimg").onclick = () => { document.body.classList.toggle("img"); $("bimg").classList.toggle("on"); };
+window.addEventListener("resize", () => { if (V) render(); });
+document.addEventListener("keydown", e => { if (e.target.tagName === "SELECT") return; if (e.key === "ArrowLeft") $("bnext").click(); if (e.key === "ArrowRight") $("bprev").click(); });
+const q = new URLSearchParams(location.search);
+const first = q.get("v") || ((window.VOLS || []).find(v => v.sents) || (window.VOLS || [])[0] || {}).vol;
+if (first) { loadVol(first, q.get("p")); }
+</script>
+</body>
+</html>
