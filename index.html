@@ -63,8 +63,34 @@ body:not(.dou) #book .hl,body:not(.dou) #book .hl2{background:none}
 .head{display:none;position:absolute;left:4px;top:calc(var(--u)*2.6);writing-mode:vertical-rl;font:12px "IMing",serif;color:var(--mute);letter-spacing:2px}
 .pno{position:absolute;top:8px;right:18px;font-size:12px;color:var(--mute)}
 #hint{color:var(--mute);font-size:12px;letter-spacing:.1em}
-@media (max-width:760px){main{flex-direction:column}#side{width:auto;height:40vh;border-left:0;border-top:1px solid var(--line)}.sheet{--u:16px}}
 body.fold #side{width:0;opacity:0;overflow:hidden;border:0}
+#bmore,#peek{display:none}
+/* 手机：顶栏一行（印、卷、叶、⋯），其余收进菜单；一屏一个半叶；译文为底部抽屉 */
+@media (max-width:760px){
+.gj-head{gap:6px;padding:6px 8px;flex-wrap:wrap}
+.gj-title{margin:0;font-size:0;gap:0}.gj-title .gj-sub{display:none}
+.gj-head>*:not(.gj-title):not(#bmore):not(.gj-sel[data-for="vsel"]):not(.gj-sel[data-for="psel"]){display:none}
+.gj-head.open>*:not(.gj-sel-native):not(.sp):not(#hint){display:inline-flex!important}
+.gj-head.open>.gj-sel{display:inline-block!important}
+#bmore.on{color:var(--accent);border-color:var(--accent)}
+.gj-head>*{order:2}.gj-head>.gj-title,.gj-head>#bmore,.gj-head>.gj-sel[data-for="vsel"],.gj-head>.gj-sel[data-for="psel"]{order:0}
+.gj-head.open::after{content:"";order:1;flex-basis:100%;height:0}
+.gj-sel[data-for="vsel"],.gj-sel[data-for="psel"]{flex:1;min-width:0}
+.gj-sel[data-for="vsel"] .gj-sel-btn,.gj-sel[data-for="psel"] .gj-sel-btn{width:100%;min-width:0}
+#bmore{display:inline-flex;padding:4px 12px;font-size:18px;line-height:1}
+main{flex-direction:column}
+#book{padding:8px 8px 76px;gap:12px}
+#side{position:fixed;left:0;right:0;bottom:0;width:auto;height:70vh;border-left:0;border-top:1px solid var(--line);z-index:20;box-shadow:0 -6px 24px rgba(0,0,0,.3)}
+#tr{padding-bottom:20vh}
+body.fold #side{width:auto;height:64px;opacity:1;border:0;border-top:1px solid var(--line)}
+body.fold #side h2,body.fold #tr{display:none}
+body.fold #peek{display:block;height:64px;padding:8px 14px;cursor:pointer;overflow:hidden}
+#peek b,#peek span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#peek b{font:15px/1.6 "IMing","Songti TC",serif;color:var(--ink);font-weight:normal}
+#peek span{font-size:13px;color:var(--mute)}
+body.img .sheet{display:none}
+.imgs{flex-direction:column}.imgs img{height:auto;width:100%}
+}
 #bfold{font-size:12px;padding:2px 8px;letter-spacing:0}
 .pu{display:none;flex-direction:column;gap:1px;right:.04em!important;bottom:-.06em!important;font-size:inherit!important;-webkit-text-stroke:0!important}
 body.dou .pu{display:flex}
@@ -170,7 +196,7 @@ body.dou .tcell .pu{display:block!important}
   <button id="bdou" class="on" title="显示/隐藏句读">句读</button>
   <button id="bimg" title="并排显示高清原图">原图</button><select id="fsel" title="书页字体"><option value="IMing">I.明體</option><option value="GenYoMin">源樣明體</option></select><button id="bside" class="on" title="展开/收起右侧译文">译文</button>
   <button id="bprev">上一叶</button><button id="bnext">下一叶</button><button id="berr" title="发现录文、句读、译文有误？提交勘误">勘误</button>
-  <span class="sp"></span><span id="hint">点字选句 · 右侧对照译文</span><span id="thm"></span>
+  <button id="bmore" title="更多">⋯</button><span class="sp"></span><span id="hint">点字选句 · 右侧对照译文</span><span id="thm"></span>
 </header>
 <dialog id="errdlg"><form method="dialog" id="errform">
   <h3>提交勘误</h3>
@@ -184,13 +210,14 @@ body.dou .tcell .pu{display:block!important}
 </form></dialog>
 <main>
   <div id="book"></div>
-  <aside id="side"><h2><span id="sideh">译文</span><button id="bfold" class="gj-btn" title="收起译文栏">收起 ›</button></h2><div id="tr"></div></aside>
+  <aside id="side"><div id="peek"></div><h2><span id="sideh">译文</span><button id="bfold" class="gj-btn" title="收起译文栏">收起 ›</button></h2><div id="tr"></div></aside>
 </main>
 <script src="data/index.js"></script>
 <script>
 const $ = id => document.getElementById(id);
 const E = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 let V = null, PI = 0, ACT = -1;
+const MOB = () => matchMedia("(max-width:760px)").matches;
 const PER = 2;   // 每屏显示两个半叶（一叶）
 // 仿古数字：阿拉伯数字→汉字（一二三…，十、百）
 const CN = "〇一二三四五六七八九";
@@ -545,19 +572,21 @@ function render() {
     const im2 = document.createElement("div"); im2.className = "imgs"; im2.innerHTML = `<img loading="lazy" src="img/p${pa.p}.jpg" alt="封面原图">`; B.appendChild(im2);
     $("psel").value = lf[0]; syncVsel(); markAct(); return;
   }
-  sh.innerHTML = `<div class="pnos"><span>${pb ? (pb.head === pa.head ? "後半葉" : pageLabel(pb)) : ""}</span><span>${pageLabel(pa)}${pb && pb.head === pa.head ? "　前半葉" : ""}</span></div><div class="ban">${fr(pa)}${banxin(pa.head)}${fr(pb)}</div>`;
-  const W = B.clientWidth - 40, H = B.clientHeight - 40;
-  const U = Math.max(11, Math.min(32, W / (FWU * 2 + 1.8 + 3.9), H / (GF + 5.3))), u = U * kU;
+  const mob = MOB(), half = mob && pb && PI === lf[1] ? 1 : 0, one = half ? pb : pa;
+  if (mob) sh.innerHTML = `<div class="pnos"><span></span><span>${pageLabel(one)}${pb && pb.head === pa.head ? (half ? "　後半葉" : "　前半葉") : ""}</span></div><div class="ban">${half ? banxin(pa.head) + fr(pb) : fr(pa) + banxin(pa.head)}</div>`;
+  else sh.innerHTML = `<div class="pnos"><span>${pb ? (pb.head === pa.head ? "後半葉" : pageLabel(pb)) : ""}</span><span>${pageLabel(pa)}${pb && pb.head === pa.head ? "　前半葉" : ""}</span></div><div class="ban">${fr(pa)}${banxin(pa.head)}${fr(pb)}</div>`;
+  const pad = mob ? 16 : 40, W = B.clientWidth - pad, H = B.clientHeight - (mob ? 84 : 40);
+  const U = Math.max(mob ? 7 : 11, Math.min(32, W / (FWU * (mob ? 1 : 2) + 1.8 + 3.9), H / (GF + 5.3))), u = U * kU;
   sh.style.setProperty("--U", U.toFixed(2) + "px"); sh.style.setProperty("--u", u.toFixed(3) + "px");
   B.appendChild(sh);
   const im = document.createElement("div"); im.className = "imgs";
-  im.innerHTML = [pa, pb].filter(Boolean).map(pg => `<img loading="lazy" src="img/p${pg.p}.jpg" alt="p${pg.p} 原图">`).join("");
+  im.innerHTML = (mob ? [one] : [pa, pb]).filter(Boolean).map(pg => `<img loading="lazy" src="img/p${pg.p}.jpg" alt="p${pg.p} 原图">`).join("");
   B.appendChild(im);
   // 表格页内容实宽可能超过预估：按实际宽度再缩一次，整叶不出界
-  const sw = sh.getBoundingClientRect().width, avail = B.clientWidth - 40;
+  const sw = sh.getBoundingClientRect().width, avail = B.clientWidth - pad;
   if (sw > avail + 1) { const r = avail / sw; sh.style.setProperty("--U", (U * r).toFixed(2) + "px"); sh.style.setProperty("--u", (u * r).toFixed(3) + "px"); }
   $("psel").value = lf[0];
-  try { history.replaceState(null, "", `?v=${encodeURIComponent(V.vol)}&p=${pa.p}`); } catch (e) {}   // 刷新后回到当前页
+  try { history.replaceState(null, "", `?v=${encodeURIComponent(V.vol)}&p=${(mob ? one : pa).p}`); } catch (e) {}   // 刷新后回到当前页
   syncVsel();
   fitCells();
   markAct();
@@ -606,7 +635,12 @@ function renderTr() {
     return `<div class="sent${np ? " para" : ""}" data-i="${i}"><div class="o">${E(s.src)}</div>${s.tr ? `<div class="t">${E(s.tr)}</div>` : ""}${s.note ? `<div class="n">注：${E(s.note)}</div>` : ""}${s.jiao ? `<div class="j">校記：${E(s.jiao)}</div>` : ""}</div>`; }).join("");
   $("sideh").textContent = `譯文　${volCN(V.vol)}　凡${cn(V.sents.length)}句`;
 }
+function peek() {
+  const P = $("peek"); if (!P) return; const s = V && ACT >= 0 && V.sents[ACT];
+  P.innerHTML = s ? `<b>${E(s.src)}</b><span>${E(s.tr || "（本句无译文）")}　· 点此展开译文</span>` : `<b>譯文</b><span>点书页上的字看这一句的译文 · 左右滑动翻页</span>`;
+}
 function markAct(scrollTr) {
+  peek();
   document.querySelectorAll("#book .hl").forEach(e => e.classList.remove("hl"));
   document.querySelectorAll("#tr .act").forEach(e => e.classList.remove("act"));
   if (ACT < 0) return;
@@ -625,19 +659,26 @@ function buildS2P() {
   })));
 }
 function pageOfSent(i) { if (!S2P) buildS2P(); return i in S2P ? S2P[i] : -1; }
-$("book").addEventListener("click", e => { if (!document.body.classList.contains("dou")) return; const el = e.target.closest("[data-s]"); if (!el) return; ACT = +el.dataset.s; if (document.body.classList.contains("fold")) { setFold(false); setTimeout(() => markAct(true), 260); } else markAct(true); });
+$("book").addEventListener("click", e => { if (!document.body.classList.contains("dou")) return; const el = e.target.closest("[data-s]"); if (!el) return; ACT = +el.dataset.s; if (MOB()) { markAct(true); return; } if (document.body.classList.contains("fold")) { setFold(false); setTimeout(() => markAct(true), 260); } else markAct(true); });
 $("book").addEventListener("mouseover", e => { if (!document.body.classList.contains("dou")) return; const el = e.target.closest("[data-s]"); document.querySelectorAll("#book .hl2").forEach(x => x.classList.remove("hl2")); if (el && +el.dataset.s !== ACT) document.querySelectorAll(`#book [data-s="${el.dataset.s}"]`).forEach(x => x.classList.add("hl2")); });
-$("tr").addEventListener("click", e => { const el = e.target.closest(".sent"); if (!el) return; ACT = +el.dataset.i; const p = pageOfSent(ACT); if (p >= 0 && leafOf(p) !== leafOf(PI)) { PI = p; render(); } else markAct(); });
+$("tr").addEventListener("click", e => { const el = e.target.closest(".sent"); if (!el) return; ACT = +el.dataset.i; const p = pageOfSent(ACT); if (p >= 0 && (leafOf(p) !== leafOf(PI) || (MOB() && p !== PI))) { PI = p; render(); } else markAct(); });
 $("vsel").onchange = () => { const [v, p] = $("vsel").value.split("|"); if (V && V.vol === v && p) { PI = Math.max(0, V.pages.findIndex(x => x.p === p)); render(); } else loadVol(v, p); };
 $("psel").onchange = () => { PI = +$("psel").value; render(); };
-$("bprev").onclick = () => { const l = leafOf(PI); if (l > 0) { PI = LEAVES[l - 1][0]; render(); } };
-$("bnext").onclick = () => { const l = leafOf(PI); if (l < LEAVES.length - 1) { PI = LEAVES[l + 1][0]; render(); } };
+$("bprev").onclick = () => { const l = leafOf(PI), lf = LEAVES[l]; if (MOB() && lf[1] != null && PI === lf[1]) { PI = lf[0]; render(); return; } if (l > 0) { const q = LEAVES[l - 1]; PI = MOB() ? q[q.length - 1] : q[0]; render(); } };
+$("bnext").onclick = () => { const l = leafOf(PI), lf = LEAVES[l]; if (MOB() && lf[1] != null && PI === lf[0]) { PI = lf[1]; render(); return; } if (l < LEAVES.length - 1) { PI = LEAVES[l + 1][0]; render(); } };
+// 手机：左右滑动翻页（往右滑＝下一叶，同古书向左翻）；「⋯」展开其余按钮；译文默认收成底部预览条
+{ let x0 = null, y0 = 0;
+  $("book").addEventListener("touchstart", e => { if (e.touches.length === 1) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; } }, { passive: true });
+  $("book").addEventListener("touchend", e => { if (x0 == null) return; const t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0; x0 = null;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) (dx > 0 ? $("bnext") : $("bprev")).click(); }, { passive: true }); }
+$("bmore").onclick = () => $("bmore").classList.toggle("on", document.querySelector(".gj-head").classList.toggle("open"));
+$("peek").onclick = () => { setFold(false); setTimeout(() => { if (ACT >= 0) markAct(true); else syncTr(); }, 60); };
 try { const f0 = localStorage.getItem("dongtai-font"); if (f0) { document.documentElement.style.setProperty("--bookfont", `"${f0}"`); $("fsel").value = f0; } } catch (e) {}
 $("fsel").onchange = () => { const f = $("fsel").value; document.documentElement.style.setProperty("--bookfont", `"${f}"`); try { localStorage.setItem("dongtai-font", f); } catch (e) {} };
-function setFold(f) { document.body.classList.toggle("fold", f); $("bside").classList.toggle("on", !f); try { localStorage.setItem("dongtai-fold", f ? "1" : "0"); } catch (e) {} if (V) setTimeout(render, 220); }
+function setFold(f) { document.body.classList.toggle("fold", f); $("bside").classList.toggle("on", !f); if (!MOB()) { try { localStorage.setItem("dongtai-fold", f ? "1" : "0"); } catch (e) {} if (V) setTimeout(render, 220); } }
 $("bside").onclick = () => setFold(!document.body.classList.contains("fold"));
 $("bfold").onclick = () => setFold(true);
-try { if (localStorage.getItem("dongtai-fold") === "1") document.body.classList.add("fold"), $("bside").classList.remove("on"); } catch (e) {}
+try { if (MOB() || localStorage.getItem("dongtai-fold") === "1") document.body.classList.add("fold"), $("bside").classList.remove("on"); } catch (e) {}
 $("bdou").onclick = () => { document.body.classList.toggle("dou"); $("bdou").classList.toggle("on"); };
 $("bimg").onclick = () => { document.body.classList.toggle("img"); $("bimg").classList.toggle("on"); };
 window.addEventListener("resize", () => { if (V) render(); });
