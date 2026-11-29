@@ -11,7 +11,7 @@
 
 ## 来源与授权
 - 底本影像：中国国家图书馆藏本，经「数字方志」扫描，公开于 Wikimedia Commons（公有领域）。本站所用为压缩后的灰度图。
-- 录文参考：录文以对图逐字校定为准，部分初稿参考了看典古籍网站的识读文字（该站声明仅供学习参考、勿用于商业）。
+- 录文参考：录文以对图逐字校定为准，部分初稿参考了网络公开的识读文字。
 - 字体：一點明體 I.Ming（IPA Font License v1.0，见 `fonts/iming_license/`）；源樣明體 GenYoMin（SIL Open Font License 1.1，见 `fonts/genyo/`）。
 
 ## 许可
