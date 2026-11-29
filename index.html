@@ -150,6 +150,16 @@ body.dou .tcell .pu{display:block!important}
 .tfy .tt{inline-size:calc(var(--u)*.78*var(--fy,1));transform:scaleY(calc(1.45*var(--fy,1)))}
 .tfy .tn{inline-size:calc(var(--u)*.78*var(--fy,1));transform:scaleY(var(--fy,1))}
 .tnb2{margin-top:calc(var(--u)*.08)}
+#errdlg{max-width:min(560px,calc(100vw - 32px));width:100%;border:1px solid var(--rule);border-radius:8px;background:var(--card);color:var(--ink);padding:18px 20px;box-shadow:var(--shadow)}
+#errdlg::backdrop{background:rgba(0,0,0,.35)}
+#errdlg h3{margin:0 0 10px;font:600 17px var(--serif);letter-spacing:.1em}
+#errdlg label{display:block;margin:10px 0 4px;font-size:13px;color:var(--mute)}
+#errdlg .loc{font-size:14px}
+#errdlg .src{font:15px/1.6 "IMing","Songti TC",serif;background:var(--paper);border:1px solid var(--rule);border-radius:4px;padding:6px 8px;max-height:6.5em;overflow:auto}
+#errdlg textarea,#errdlg input,#errdlg select{width:100%;box-sizing:border-box}
+#errdlg textarea{min-height:5.5em;resize:vertical}
+#errdlg .btns{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:14px}
+#errdlg .tip{font-size:12px;color:var(--mute);margin-top:10px;line-height:1.6}
 </style>
 </head>
 <body class="dou">
@@ -159,9 +169,19 @@ body.dou .tcell .pu{display:block!important}
   <select id="psel"></select>
   <button id="bdou" class="on" title="显示/隐藏句读">句读</button>
   <button id="bimg" title="并排显示高清原图">原图</button><select id="fsel" title="书页字体"><option value="IMing">I.明體</option><option value="GenYoMin">源樣明體</option></select><button id="bside" class="on" title="展开/收起右侧译文">译文</button>
-  <button id="bprev">上一叶</button><button id="bnext">下一叶</button>
+  <button id="bprev">上一叶</button><button id="bnext">下一叶</button><button id="berr" title="发现录文、句读、译文有误？提交勘误">勘误</button>
   <span class="sp"></span><span id="hint">点字选句 · 右侧对照译文</span><span id="thm"></span>
 </header>
+<dialog id="errdlg"><form method="dialog" id="errform">
+  <h3>提交勘误</h3>
+  <div class="loc" id="errloc"></div>
+  <label>相关原文（点书页上的字可先选中一句）</label><div class="src" id="errsrc">（未选句）</div>
+  <label for="errtype">类别</label><select id="errtype"><option>录文（字形、漏字、多字）</option><option>句读</option><option>译文</option><option>注释、校记</option><option>版式</option><option>其他</option></select>
+  <label for="errfix">应改为（可空）</label><input id="errfix" placeholder="例如：「京風」應作「涼風」">
+  <label for="errnote">说明与依据</label><textarea id="errnote" placeholder="请写明哪一处、为什么；如有出处请注明"></textarea>
+  <div class="btns"><button type="button" id="errcopy">复制内容</button><button type="button" id="errgh" class="on">到 GitHub 提交</button><button value="cancel">取消</button></div>
+  <div class="tip">「到 GitHub 提交」会打开本项目的 GitHub 问题页，内容已填好，需登录 GitHub 账号。没有账号可点「复制内容」，再通过其他方式转给整理者。</div>
+</form></dialog>
 <main>
   <div id="book"></div>
   <aside id="side"><h2><span id="sideh">译文</span><button id="bfold" class="gj-btn" title="收起译文栏">收起 ›</button></h2><div id="tr"></div></aside>
@@ -616,7 +636,25 @@ try { if (localStorage.getItem("dongtai-fold") === "1") document.body.classList.
 $("bdou").onclick = () => { document.body.classList.toggle("dou"); $("bdou").classList.toggle("on"); };
 $("bimg").onclick = () => { document.body.classList.toggle("img"); $("bimg").classList.toggle("on"); };
 window.addEventListener("resize", () => { if (V) render(); });
-document.addEventListener("keydown", e => { if (e.target.tagName === "SELECT") return; if (e.key === "ArrowLeft") $("bnext").click(); if (e.key === "ArrowRight") $("bprev").click(); });
+// 勘误：带上卷、叶、选中句，到 GitHub 问题页提交
+const ISSUE_URL = "https://github.com/dodio12138/dongtai-xianzhi/issues/new";
+function errInfo() {
+  const pg = V && V.pages[PI], s = ACT >= 0 && V && V.sents[ACT];
+  const jn = pg && (pg.head || "").split("　")[1]; const loc = V ? `${jn && /^卷之/.test(jn) ? juanCN(jn) : volCN(V.vol)}　${pg ? pageLabel(pg) : ""}（p${pg ? pg.p : ""}）` : "";
+  const url = location.origin + location.pathname + (V ? `?v=${encodeURIComponent(V.vol)}&p=${pg ? pg.p : ""}` : "");
+  return { loc, url, src: s ? s.src : "", tr: s ? (s.tr || "") : "" };
+}
+function errText() {
+  const i = errInfo();
+  return { title: `[勘误] ${i.loc} ${$("errtype").value.replace(/（.*/, "")}${i.src ? "：" + i.src.slice(0, 16) : ""}`,
+    body: `**位置**：${i.loc}\n**链接**：${i.url}\n**类别**：${$("errtype").value}\n` + (i.src ? `**原文句**：${i.src}\n` : "") + (i.tr ? `**现译文**：${i.tr}\n` : "") +
+      `**应改为**：${$("errfix").value.trim() || "（未填）"}\n\n**说明与依据**：\n${$("errnote").value.trim()}\n` };
+}
+$("berr").onclick = () => { const i = errInfo(); $("errloc").textContent = i.loc; $("errsrc").textContent = i.src || "（未选句：可先关闭此框，点书页上的字选中一句再来）"; $("errdlg").showModal(); };
+$("errgh").onclick = () => { const t = errText(); if (!$("errnote").value.trim() && !$("errfix").value.trim()) { $("errnote").focus(); return; }
+  window.open(`${ISSUE_URL}?labels=${encodeURIComponent("勘误")}&title=${encodeURIComponent(t.title)}&body=${encodeURIComponent(t.body)}`, "_blank", "noopener"); $("errdlg").close(); };
+$("errcopy").onclick = async () => { const t = errText(); try { await navigator.clipboard.writeText(t.title + "\n\n" + t.body); $("errcopy").textContent = "已复制"; setTimeout(() => $("errcopy").textContent = "复制内容", 1500); } catch (e) { alert(t.title + "\n\n" + t.body); } };
+document.addEventListener("keydown", e => { if (/^(SELECT|INPUT|TEXTAREA)$/.test(e.target.tagName) || $("errdlg").open) return; if (e.key === "ArrowLeft") $("bnext").click(); if (e.key === "ArrowRight") $("bprev").click(); });
 const q = new URLSearchParams(location.search);
 const first = q.get("v") || ((window.VOLS || []).find(v => v.sents) || (window.VOLS || [])[0] || {}).vol;
 if (first) { loadVol(first, q.get("p")); }
