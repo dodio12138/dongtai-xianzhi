@@ -35,6 +35,7 @@ body{background:var(--bg);color:var(--ink);font-family:var(--ui)}
 .gj-title{display:flex;align-items:center;gap:10px;margin:0 12px 0 0;font:600 20px/1 var(--serif);letter-spacing:.35em;color:var(--ink)}
 .gj-seal{display:inline-grid;place-items:center;width:30px;height:30px;background:var(--accent);color:var(--accent-ink);
   font:600 13px/1.05 var(--serif);letter-spacing:0;border-radius:3px;writing-mode:vertical-rl;padding:1px}
+.gj-seal1{font-size:21px;line-height:1;padding:0}
 .gj-sub{font:13px var(--serif);color:var(--mute);letter-spacing:.15em}
 /* 统一控件：按钮、下拉、输入、单选复选，全站同一风格（直角、宣纸底、细边、宋体、深红强调） */
 button,select,input:not([type=radio]):not([type=checkbox]),textarea,.gj-btn{
